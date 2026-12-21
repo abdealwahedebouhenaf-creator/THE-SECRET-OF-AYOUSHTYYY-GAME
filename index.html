@@ -4,219 +4,515 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>سر آيوشتي | THE SECRET OF AYOUSHTYYY</title>
+<title>سر آيوشتي | The Secret of Ayoushtyyy</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+
+:root {
+  --gold:#f3cf87;
+  --cream:#fff4df;
+  --muted:#c9bfd0;
+  --panel:rgba(28,22,43,.88);
+}
 *{box-sizing:border-box}
 body{
- margin:0;min-height:100vh;color:#f5eaff;
- font-family:Tahoma,Arial,sans-serif;
- background:radial-gradient(circle at top,#30204b,#100d1b 65%);
+  margin:0;min-height:100vh;color:var(--cream);
+  font-family:'Cairo',sans-serif;
+  background:radial-gradient(ellipse at top,#453052 0%,#171326 55%,#0c0b17 100%);
 }
-header{text-align:center;padding:35px 15px 20px}
-h1{color:#e9c77b;font-size:clamp(27px,5vw,43px);margin:10px}
-header p{color:#c6b5d8}
-.container{max-width:850px;margin:auto;padding:15px}
+button{font-family:inherit;cursor:pointer}
+#app{max-width:1100px;margin:auto;padding:20px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:19px;font-weight:900;color:var(--gold);letter-spacing:1px}
+.small{color:var(--muted);font-size:12px}
 .panel{
- background:#1b1628;border:1px solid #604b78;
- border-radius:18px;padding:22px;margin:15px 0;
- box-shadow:0 8px 30px #0005;
+ background:var(--panel);border:1px solid #79658a66;
+ border-radius:22px;padding:20px;box-shadow:0 15px 45px #0005;
 }
-.eyebrow{color:#d6b66f;font-size:13px}
-h2{color:#e8c77d}
-.story{font-size:17px;line-height:2.1;white-space:pre-line}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(27px,5vw,48px);color:var(--gold)}
+h2{color:var(--gold)}
 button{
- border:1px solid #b99a61;border-radius:12px;
- background:#39284c;color:white;padding:13px 18px;
- font-size:15px;cursor:pointer;margin:6px;
+ border:0;border-radius:13px;padding:12px 18px;
+ background:linear-gradient(135deg,#f3cf87,#d99c5d);
+ color:#25172a;font-weight:900;transition:.2s;
 }
-button:hover{background:#60436f}
-button:disabled{opacity:.4;cursor:not-allowed}
-.choices{display:grid;gap:10px;margin-top:18px}
-.choices button{text-align:right}
-.progress{height:9px;background:#30263e;border-radius:20px;overflow:hidden}
-#bar{height:100%;width:0;background:#d6b66f;transition:.3s}
-.small{font-size:13px;color:#b8a9c8}
-#feedback{color:#e8c77d;min-height:30px;line-height:1.8}
-footer{text-align:center;color:#897c9b;padding:30px}
-.hidden{display:none}
+button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+button.secondary{background:#473653;color:#fff;border:1px solid #846b8c}
+button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.hidden{display:none!important}
+#cover{text-align:center;padding:45px 20px;margin-top:25px}
+.cover-symbol{font-size:75px;margin:15px}
+.cover-sub{max-width:650px;margin:0 auto 25px;color:#ddd0e4;line-height:2}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+#game{margin-top:20px}
+.topline{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.progress{height:8px;background:#ffffff18;border-radius:20px;overflow:hidden;margin:14px 0 20px}
+.progress div{height:100%;background:linear-gradient(90deg,#c58bce,#f3cf87);transition:width .4s}
+.scene{
+ min-height:220px;border-radius:20px;position:relative;overflow:hidden;
+ padding:20px;display:flex;align-items:flex-end;
+ background:linear-gradient(145deg,#35314f,#171a2d);
+ border:1px solid #ffffff25;
+}
+.scene::before,.scene::after{content:"";position:absolute;border-radius:50%;filter:blur(2px)}
+.scene::before{width:190px;height:190px;background:#ffffff0b;top:-60px;left:10%}
+.scene::after{width:130px;height:130px;background:#d6a7e322;top:30px;right:10%}
+.scene.library{background:linear-gradient(120deg,#493b36,#171d31 70%)}
+.scene.basement{background:linear-gradient(120deg,#252b39,#11111c 75%)}
+.scene.mansion{background:linear-gradient(120deg,#49334f,#171528 75%)}
+.scene.mirror{background:linear-gradient(120deg,#39445c,#17172e 75%)}
+.scene.book{background:linear-gradient(120deg,#55403e,#221b32 75%)}
+.sceneText{position:relative;z-index:1}
+.sceneText h2{font-size:25px;margin-bottom:5px}
+.sceneText p{margin:0;color:#e2d8e9}
+.cast{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:20px 0}
+.person{width:125px;text-align:center}
+.avatar{
+ width:90px;height:110px;margin:auto auto 7px;position:relative;
+}
+.hair{
+ position:absolute;z-index:2;top:3px;left:12px;width:66px;height:47px;
+ background:var(--hair,#38243a);border-radius:48% 48% 35% 35%;
+}
+.hair::after{content:"";position:absolute;width:17px;height:42px;background:inherit;right:-3px;top:25px;border-radius:0 0 14px 14px}
+.face{
+ position:absolute;z-index:3;top:20px;left:20px;width:50px;height:57px;
+ background:#e8b99d;border-radius:42% 42% 48% 48%;
+}
+.eye{position:absolute;top:24px;width:5px;height:6px;border-radius:50%;background:#332333}
+.eye.left{left:11px}.eye.right{right:11px}
+.mouth{position:absolute;bottom:10px;left:21px;width:9px;height:5px;border-bottom:2px solid #8d4d58;border-radius:50%}
+.body{
+ position:absolute;z-index:1;top:70px;left:7px;width:76px;height:40px;
+ background:var(--outfit,#785a9b);border-radius:24px 24px 10px 10px;
+}
+.personName{font-weight:900;color:var(--gold);font-size:13px}
+.personRole{font-size:11px;color:#c9bfd0}
+.dialogue{margin-top:15px;display:flex;gap:13px;align-items:flex-start}
+.speaker{
+ min-width:75px;color:var(--gold);font-weight:900;
+ background:#ffffff0c;border:1px solid #ffffff18;border-radius:12px;padding:10px;text-align:center;
+}
+.speech{
+ flex:1;background:#ffffff0c;border:1px solid #ffffff18;
+ padding:14px 16px;border-radius:5px 18px 18px 18px;line-height:1.9;
+}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.choice{
+ text-align:right;background:#332b45;color:#fff;border:1px solid #766084;
+ line-height:1.7;font-weight:600;
+}
+.choice:hover{background:#554267}
+#feedback{margin-top:14px;min-height:28px;color:var(--gold);font-weight:700}
+#wardrobe{margin-top:20px}
+.outfits{display:flex;gap:10px;flex-wrap:wrap}
+.outfit{background:#332b45;color:white;border:1px solid #80698d}
+.outfit.selected{outline:2px solid var(--gold)}
+.notes{margin-top:20px;color:#d5c9df;font-size:13px;line-height:1.8}
+#ending{text-align:center;margin-top:25px;padding:35px 20px}
+@media(max-width:600px){
+ #app{padding:12px}.panel{padding:15px}
+ .choices{grid-template-columns:1fr}
+ .scene{min-height:180px}
+ .person{width:100px}
+ .avatar{transform:scale(.9);transform-origin:bottom center;margin-bottom:0}
+ .dialogue{gap:7px}.speaker{min-width:62px;padding:8px;font-size:12px}
+}
 </style>
 </head>
 <body>
+<div id="app">
 <header>
- <div class="eyebrow">A MYSTERIOUS ADVENTURE</div>
- <h1>🔮 سر آيوشتي</h1>
- <p>حكاية آية... وأسرار لم يكن ينبغي أن تُكتشف</p>
+ <div class="logo">✦ THE SECRET OF AYOUSHTYYY ✦</div>
+ <div class="small">حكاية آية • لعبة مغامرة وغموض</div>
 </header>
 
-<main class="container">
- <section class="panel">
-  <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
-   <span id="chapterLabel">المقدمة</span>
-   <span id="count">0 / 10</span>
+<section id="cover" class="panel">
+ <div class="cover-symbol">📖 ✨</div>
+ <h1>سر آيوشتي</h1>
+ <p class="cover-sub">
+ هناك كتب لا تُكتب بالحبر، بل بالذكريات...
+ وفي ليلة هادئة، وجدت آية كتابًا يحمل اسمها.
+ لكن الغريب أن صفحاته كانت تعرف أشياء لم تحدث بعد.
+ هل تجرؤ على اكتشاف السر معها؟
+ </p>
+ <div class="actions">
+  <button id="startBtn">ابدأ المغامرة</button>
+  <button id="continueBtn" class="secondary">متابعة الرحلة</button>
+ </div>
+ <p class="small" style="margin-top:18px">تُحفظ مغامرتك تلقائيًا على هذا الجهاز.</p>
+</section>
+
+<section id="game" class="hidden">
+ <div class="panel">
+  <div class="topline">
+   <div><strong id="stageNumber">المرحلة 1</strong> <span class="small" id="stageCount"></span></div>
+   <button class="secondary" id="restartBtn">إعادة من البداية ↻</button>
   </div>
-  <div class="progress"><div id="bar"></div></div>
- </section>
-
- <section class="panel" id="game">
-  <div class="eyebrow" id="chapterNumber">البداية</div>
-  <h2 id="title">رسالة عند منتصف الليل</h2>
-  <div class="story" id="story"></div>
+  <div class="progress"><div id="progressBar"></div></div>
+  <div class="scene" id="scene">
+   <div class="sceneText">
+    <h2 id="sceneTitle"></h2>
+    <p id="sceneDescription"></p>
+   </div>
+  </div>
+  <div class="cast" id="cast"></div>
+  <div class="dialogue">
+   <div class="speaker" id="speaker"></div>
+   <div class="speech" id="speech"></div>
+  </div>
   <div class="choices" id="choices"></div>
-  <p id="feedback"></p>
- </section>
+  <div id="feedback"></div>
+  <div class="notes" id="clue"></div>
+ </div>
 
- <section class="panel hidden" id="ending">
-  <h2>✨ انتهت الرحلة... أم بدأت؟</h2>
-  <p class="story">لقد وصلت آية إلى الحقيقة، لكن آخر صفحة من الكتاب كانت تحمل جملة واحدة:
+ <div class="panel" id="wardrobe">
+  <h3>👗 خزانة آية</h3>
+  <p class="small">اختاري إطلالة آية قبل مواصلة الرحلة. يمكنك تغييرها في أي وقت.</p>
+  <div class="outfits" id="outfits"></div>
+ </div>
+</section>
 
-"بعض الأسرار لا تنتهي عندما نكتشفها... بل تبدأ عندها."
-
-وهكذا أُغلق الكتاب، بينما ظهر على غلافه اسم جديد...</p>
-  <h2 style="text-align:center">AYA</h2>
-  <button onclick="restart()">إعادة الرحلة من البداية</button>
- </section>
-
- <section class="panel">
-  <p class="small">رحلة مخصصة لآية ❤️ — كل اختيار يقود إلى سر جديد.</p>
-  <button onclick="resetProgress()">إعادة ضبط التقدم</button>
- </section>
-</main>
-<footer>THE SECRET OF AYOUSHTYYY · 2026</footer>
+<section id="ending" class="panel hidden">
+ <div style="font-size:65px">🪞✨</div>
+ <h1>انتهت الرحلة... أم بدأت؟</h1>
+ <p style="line-height:2;color:#e5d9ec">
+ لقد وصلت آية ورفاقها إلى الحقيقة، لكن المرآة لم تكشف كل شيء.
+ في آخر صفحة من الكتاب ظهرت جملة لم تكن موجودة من قبل:
+ </p>
+ <h2>«بعض الأسرار لا تنتهي... بل تنتظر من يقرأها مرة أخرى.»</h2>
+ <p>شكرًا لك على خوض مغامرة سر آيوشتي.</p>
+ <button id="playAgain">العودة إلى البداية</button>
+</section>
+</div>
 
 <script>
-const chapters = [
+const stages = [
 {
- title:"رسالة عند منتصف الليل",
- story:"في ليلة هادئة، وجدت آية رسالة قديمة أمام باب غرفتها. لم يكن عليها اسم المرسل، فقط جملة مكتوبة بخط غريب:\n\n«إذا أردتِ معرفة الحقيقة، ابحثي عن الباب الذي لا يراه أحد».\n\nوبجانب الرسالة مفتاح صغير يحمل الرقم 21.",
- question:"ما أول شيء ستفعله آية؟",
- choices:["تفحص المفتاح جيدًا","تبحث عن الباب المجهول","تحتفظ بالرسالة وتنتظر"],
- answer:1, success:"اختارت آية البحث عن الباب. كان ذلك أول خيط في الحكاية."
+ title:"رسالة عند منتصف الليل", place:"غرفة آية", scene:"",
+ desc:"في ليلة هادئة، وصل إلى آية ظرف قديم. لم يكن عليه اسم المرسل، بل علامة تشبه نجمة داخل دائرة.",
+ people:["aya","abd"],
+ dialogue:[
+ ["آية","ما هذا الظرف؟ لا أتذكر أنني طلبت شيئًا."],
+ ["عبد الواحد","انظري إلى العلامة... تبدو كأنها تشير إلى مكان ما."],
+ ["آية","هناك ورقة بالداخل! مكتوب عليها: ابحثي عن الباب الذي لا يراه الجميع."]
+ ],
+ question:"ما أول شيء يجب أن تفعله آية؟",
+ choices:["تبحث عن العلامة في الغرفة","تمزق الرسالة","تتجاهل الظرف","تغادر دون تفكير"],
+ answer:0,
+ success:"وجدت آية خلف إطار الصورة علامة صغيرة تشبه مفتاحًا. كان هذا أول خيط.",
+ clue:"الدليل الأول: علامة النجمة داخل الدائرة."
 },
 {
- title:"الممر الصامت",
- story:"قادها المفتاح إلى ممر قديم في منزل مهجور. على الجدار ثلاث صور، وفي نهاية الممر باب لا يظهر مقبضه إلا عندما ينعكس الضوء عليه.\n\nسمعت آية صوتًا خافتًا يقول: «لا تنظري إلى الباب... انظري إلى ما حوله».",
- question:"أين تبحث عن العلامة؟",
- choices:["على الصور","على الأرض","في انعكاس الضوء"],
- answer:2, success:"ظهر المقبض داخل الانعكاس، وانفتح الباب ببطء."
+ title:"الممر الصامت", place:"الممر القديم", scene:"",
+ desc:"قاد المفتاح آية وعبد الواحد إلى ممر قديم. كانت الصور على الجدران تتحرك قليلًا كلما ابتعدا عنها.",
+ people:["aya","abd","nour"],
+ dialogue:[
+ ["نورهان","انتظرا! لاحظت شيئًا في الصور."],
+ ["آية","كل الصور تشير إلى الباب نفسه."],
+ ["عبد الواحد","إذن علينا فهم ترتيبها قبل أن نفتح الباب."]
+ ],
+ question:"ما الشيء الذي يجب أن تنتبه إليه آية؟",
+ choices:["ترتيب الصور واتجاهها","لون الأرضية فقط","عدد النوافذ","العودة إلى المنزل"],
+ answer:0,
+ success:"اكتشفت آية أن الصور مرتبة حسب السنوات، وأن آخر صورة تخفي مفتاحًا.",
+ clue:"الدليل الثاني: صورة تحمل تاريخًا غير مكتمل."
 },
 {
- title:"الكتاب الذي يتنفس",
- story:"وجدت آية كتابًا ضخمًا فوق طاولة. كان غلافه يتحرك كأنه يتنفس. عندما فتحته، ظهرت كتابة باسم رحمونة، ثم بدت كلمات جديدة وكأنها تُكتب وحدها.\n\n«أنا هنا... لكنني لا أستطيع الخروج قبل أن تجدي الصفحة المفقودة».",
- question:"كيف تبحث آية عن الصفحة؟",
- choices:["تفتش بين صفحات الكتاب","تبحث عن رمز على الغلاف","تسأل الكتاب عن الصفحة"],
- answer:0, success:"وجدت آية أثرًا لصفحة ممزقة، وعلى حافتها رمز صغير."
+ title:"الكتاب الذي يتنفس", place:"المكتبة الغامضة", scene:"library",
+ desc:"وصلت المجموعة إلى مكتبة لا يظهر لها باب من الخارج. في الوسط كتاب ضخم، تتحرك صفحاته وكأن نسمة هواء تمر بينها.",
+ people:["aya","abd","rahmouna"],
+ dialogue:[
+ ["آية","هذا هو الكتاب الذي رأيته في الرسالة!"],
+ ["عبد الواحد","لكن لماذا توجد إضاءة تخرج من بين صفحاته؟"],
+ ["رحمونة","آية... هل تسمعينني؟ أنا هنا، داخل الكتاب!"],
+ ["آية","رحمونة؟ كيف وصلتِ إلى هناك؟"],
+ ["رحمونة","لا وقت للشرح. ابحثوا عن الصفحة التي لا تحمل رقمًا."]
+ ],
+ question:"أي صفحة يجب أن يبحث عنها الأصدقاء؟",
+ choices:["الصفحة التي لا تحمل رقمًا","أول صفحة","آخر صفحة","الصفحة ذات اللون الأحمر"],
+ answer:0,
+ success:"ظهرت صفحة بيضاء، ثم تشكلت عليها خريطة تقود إلى مكان التحقيق.",
+ clue:"الدليل الثالث: خريطة مخفية داخل الكتاب."
 },
 {
- title:"التحقيق في القبو",
- story:"نزلت آية إلى قبو القصر، حيث اجتمع أشخاص يعرفون بعضهم، لكن أحدهم لا يتذكر هويته الحقيقية.\n\nعلى الطاولة لوحة أدلة، وصور ورسائل متفرقة. بدا أن القضية تتعلق بهوية شخص مجهول، لكن المفاجأة أن دليلًا كاملًا كان مزيفًا.",
- question:"ما التصرف الأفضل للمحققة آية؟",
- choices:["تصدق أول دليل","تربط الأدلة وتبحث عن التناقض","تتجاهل اللوحة"],
- answer:1, success:"اكتشفت آية أن الدليل المزيف صُمم ليضلل الجميع."
+ title:"التحقيق في القبو", place:"قبو التحقيق", scene:"basement",
+ desc:"في أسفل القصر وجد الجميع غرفة تحقيق قديمة. على الجدار لوحة أدلة، وفي وسطها ملف يحمل سؤالًا واحدًا: من تكون صاحبة الرسائل؟",
+ people:["aya","abd","amouna","rahmouna","nour"],
+ dialogue:[
+ ["أمونة","لا تتسرعي يا آية. علينا جمع الأدلة أولًا."],
+ ["نورهان","وجدت ورقة عليها توقيع غريب."],
+ ["رحمونة","وهذه صورة قديمة، لكنها لا تشبه بقية الصور."],
+ ["عبد الواحد","هناك دليل يبدو واضحًا أكثر من اللازم."],
+ ["آية","ربما يريد أحدهم أن نصدق شيئًا غير صحيح."]
+ ],
+ question:"ما التصرف الصحيح عند ظهور دليل مشبوه؟",
+ choices:["التحقق منه ومقارنته ببقية الأدلة","اعتماده فورًا","إخفاؤه عن الجميع","تمزيق لوحة الأدلة"],
+ answer:0,
+ success:"اكتشفوا أن التوقيع مزيف! كان الدليل مصممًا ليقودهم إلى هوية خاطئة.",
+ clue:"الدليل الرابع: التوقيع مزيف. لا تثقوا بأول إجابة."
 },
 {
- title:"مرآة القصر",
- story:"في قصر قديم، رافقت أمونة آية إلى قاعة واسعة. في وسطها مرآة لا تعكس الحاضر، بل تعرض احتمالات من المستقبل.\n\nرأت آية انعكاسًا يتحرك متأخرًا عنها، ثم رفع الانعكاس يده وأشار إلى زاوية الغرفة.",
- question:"كيف تحل آية لغز المرآة؟",
- choices:["تقلد حركة الانعكاس","تغطي المرآة","تغادر القاعة"],
- answer:0, success:"عندما قلّدت آية الحركة، ظهر خلف المرآة ممر سري."
+ title:"مرآة القصر", place:"قاعة المرايا", scene:"mirror",
+ desc:"في قصر قديم، رافقت أمونة آية إلى مرآة ضخمة. لم تكن المرآة تعكس الحاضر فقط، بل تعرض احتمالات لما قد يحدث في المستقبل.",
+ people:["aya","amouna","abd"],
+ dialogue:[
+ ["أمونة","سأبقى بجانبك. لا نعرف ما الذي يمكن أن تفعله هذه المرآة."],
+ ["آية","انظري! انعكاسي لا يتحرك مثلي."],
+ ["عبد الواحد","ربما علينا حل لغز الانعكاس قبل لمس المرآة."],
+ ["آية","هناك شيء مختلف في انعكاس اليدين..."]
+ ],
+ question:"ما الذي يجب أن تبحث عنه آية في المرآة؟",
+ choices:["الاختلاف بين الحركة وانعكاسها","إطار المرآة فقط","لون القاعة","الباب خلفها"],
+ answer:0,
+ success:"رفعت آية يدها اليسرى، لكن انعكاسها أشار إلى رمز مخفي. انفتح ممر سري.",
+ clue:"الدليل الخامس: المرآة تكشف احتمالات المستقبل، لا حقيقة واحدة."
 },
 {
- title:"القصر المنسي",
- story:"وصلت آية وأمونة إلى غرفة مليئة بالصور القديمة. في إحدى الصور ظهر شخص يشبه آية كثيرًا، رغم أن الصورة تعود إلى زمن بعيد.\n\nخلف الصورة تاريخ، وتحته عبارة: «البداية لم تكن البداية».",
- question:"ما الذي يجب فحصه أولًا؟",
- choices:["إطار الصورة","التاريخ المكتوب خلفها","نافذة الغرفة"],
- answer:1, success:"التاريخ قاد آية إلى سجل قديم يحمل اسم القصر."
+ title:"القصر المنسي", place:"الجناح الشرقي", scene:"mansion",
+ desc:"قاد الممر المجموعة إلى جناح مهجور. على الطاولة رسائل قديمة وصندوق مغلق، وفوقه عبارة: الذاكرة مفتاح الأبواب.",
+ people:["aya","abd","amouna","nour"],
+ dialogue:[
+ ["نورهان","هذه الرسائل تبدو كأنها كُتبت في أوقات مختلفة."],
+ ["أمونة","ربما علينا ترتيبها حسب الأحداث."],
+ ["آية","هناك جملة تتكرر في كل رسالة: تذكّروا البداية."]
+ ],
+ question:"كيف يمكن ترتيب الرسائل؟",
+ choices:["حسب تسلسل الأحداث والتواريخ","حسب طول الرسالة","حسب لون الورق","بشكل عشوائي"],
+ answer:0,
+ success:"عندما رتبت آية الرسائل، ظهر رقم الصندوق المخفي.",
+ clue:"الدليل السادس: ترتيب الذكريات يكشف الطريق."
 },
 {
- title:"الغرفة السابعة",
- story:"كان السجل يذكر سبع غرف، لكن القصر يحتوي على ست فقط. عند لمس الصفحة، ظهر رسم لغرفة سابعة مخفية خلف جدار المكتبة.\n\nعلى بابها سبعة رموز، ورمز واحد منها يضيء.",
- question:"أي دليل تعتمد عليه آية؟",
- choices:["الرمز المضيء","أكبر رمز","الرمز الأقرب إلى الباب"],
- answer:0, success:"انفتح الباب، ووجدت آية صندوقًا صغيرًا."
+ title:"الغرفة السابعة", place:"الغرفة السرية", scene:"basement",
+ desc:"خلف الصندوق باب صغير يقود إلى غرفة تحمل الرقم سبعة. كانت هناك سبعة مصابيح، لكن واحدًا فقط يضيء كلما اقتربت آية.",
+ people:["aya","abd","rahmouna"],
+ dialogue:[
+ ["رحمونة","انظروا إلى المصابيح! إنها تستجيب لخطواتنا."],
+ ["عبد الواحد","ربما كل مصباح يمثل مرحلة مررنا بها."],
+ ["آية","إذن علينا تذكر ترتيب الأدلة."]
+ ],
+ question:"أي طريقة تساعدهم على تشغيل المصابيح؟",
+ choices:["تذكر ترتيب الأدلة السابقة","إطفاء جميع المصابيح","الضغط عليها عشوائيًا","مغادرة الغرفة"],
+ answer:0,
+ success:"أضاءت المصابيح بالتتابع، وانكشف درج صغير بداخله مفتاح فضي.",
+ clue:"الدليل السابع: المفتاح الفضي."
 },
 {
- title:"رسالة من الماضي",
- story:"داخل الصندوق رسالة لم تُرسل أبدًا. كُتب فيها أن شخصًا ما حاول حماية سر العائلة، وأن الحقيقة لا يمكن فهمها من رسالة واحدة.\n\nفي أسفل الورقة توقيع مألوف، لكنه غير مكتمل.",
- question:"ما الخطوة التالية؟",
- choices:["تمزيق الرسالة","مقارنة التوقيع بالسجل","ترك الصندوق"],
- answer:1, success:"تطابق التوقيع مع اسم ظهر في سجل القصر."
+ title:"رسالة من الماضي", place:"الأرشيف القديم", scene:"library",
+ desc:"وجدت آية رسالة مكتوبة بخط مألوف. لم تكن الرسالة تخبرهم بما سيحدث، بل تذكرهم بحدث قديم نسي الجميع تفاصيله.",
+ people:["aya","amouna","nour"],
+ dialogue:[
+ ["أمونة","هذا الخط... أشعر أنني رأيته من قبل."],
+ ["نورهان","هناك جملة ناقصة في نهاية الرسالة."],
+ ["آية","ربما تكملها الذكريات التي جمعناها."]
+ ],
+ question:"ما أفضل طريقة لفهم الرسالة؟",
+ choices:["ربطها بالأدلة والذكريات السابقة","تخمين نهايتها","تجاهل الجزء الناقص","البحث عن رسالة جديدة فقط"],
+ answer:0,
+ success:"اكتملت الجملة: الحقيقة كانت أمامكم منذ البداية، لكنكم لم تنظروا إليها.",
+ clue:"الدليل الثامن: الإجابة موجودة في تفاصيل البداية."
 },
 {
- title:"المفتاح الأخير",
- story:"أمام آية باب أخير، وفي يدها المفتاح الذي وجدته في البداية. لكن الباب لا يفتح بالمفتاح وحده.\n\nظهرت على الخشب الكلمات التالية: «ما الذي يجمع كل الخيوط؟»",
- question:"ما الذي تختاره آية؟",
- choices:["الاسم","الذكرى","كل الأدلة معًا"],
- answer:2, success:"اجتمعت الأدلة، وظهر شكل المفتاح الكامل."
+ title:"المفتاح الأخير", place:"باب الحقيقة", scene:"mansion",
+ desc:"وصل الأصدقاء إلى باب ضخم لا يقبل إلا المفتاح الفضي. لكن على الباب ثلاثة رموز تشبه العلامات التي ظهرت منذ بداية الرحلة.",
+ people:["aya","abd","amouna","rahmouna","nour"],
+ dialogue:[
+ ["عبد الواحد","كل الرموز التي رأيناها هنا."],
+ ["رحمونة","الكتاب، والمرآة، والنجمة."],
+ ["أمونة","لا تختاروا بسرعة. تذكروا ترتيب ظهورها."],
+ ["آية","الآن فهمت... كل مرحلة كانت تقود إلى هذه اللحظة."]
+ ],
+ question:"ما الرمز الذي بدأ به اللغز؟",
+ choices:["النجمة داخل الدائرة","المرآة","الكتاب","المفتاح الفضي"],
+ answer:0,
+ success:"دار المفتاح، وانفتح الباب ببطء. خلفه غرفة مليئة بالصفحات البيضاء.",
+ clue:"الدليل التاسع: النجمة هي بداية الطريق."
 },
 {
- title:"الحقيقة الأخيرة",
- story:"انفتح الباب، ووجدت آية غرفة صغيرة فيها الكتاب والمرآة والرسالة الأولى. لم يكن أي منها منفصلًا عن الآخر.\n\nظهرت جملة أخيرة على الصفحة:\n\n«لقد كنتِ تبحثين عن سر القصر، لكن السر الحقيقي كان في قدرتك على جمع الحقيقة من أجزاء متفرقة».\n\nثم ظهرت كلمة واحدة: آية.",
- question:"ماذا تفعل آية بالكتاب؟",
- choices:["تغلقه وتحتفظ به","تتركه مفتوحًا لتبدأ حكاية أخرى","تعيد الكتاب إلى مكانه"],
- answer:1, success:"اختارت آية أن تترك الحكاية مفتوحة... فهناك أسرار أخرى تنتظر."
+ title:"الحقيقة الأخيرة", place:"قاعة المرايا الكبرى", scene:"mirror",
+ desc:"داخل القاعة الأخيرة، لم يجدوا شخصًا ينتظرهم، بل كتابًا مفتوحًا وصفحة تحمل أسماءهم جميعًا. ثم ظهرت جملة جديدة أمام آية.",
+ people:["aya","abd","amouna","rahmouna","nour"],
+ dialogue:[
+ ["آية","كل هذه الرحلة كانت مكتوبة هنا؟"],
+ ["نورهان","لكن من كتبها؟"],
+ ["رحمونة","انظروا إلى الصفحة الأخيرة... هناك شيء يتحرك."],
+ ["أمونة","مهما كانت الإجابة، فقد وصلنا معًا."],
+ ["عبد الواحد","ربما لم يكن السر في الكتاب نفسه، بل في الأشخاص الذين جمعهم."]
+ ],
+ question:"ما الذي جعل المجموعة تصل إلى الحقيقة؟",
+ choices:["الثقة والتعاون وربط الأدلة","العمل منفردين","تجاهل كل الأدلة","اختيار أول تفسير"],
+ answer:0,
+ success:"انغلقت صفحات الكتاب، لكن على غلافه ظهرت كلمات جديدة: إلى اللقاء في الحكاية القادمة.",
+ clue:"الرسالة السرية: أجمل الأسرار هي التي نكتشفها معًا."
 }
 ];
 
-let current = Number(localStorage.getItem("ayaProgress") || 0);
-if(!Number.isFinite(current) || current < 0 || current > chapters.length) current=0;
+const characters = {
+ aya:{name:"آية",role:"بطلة الحكاية",hair:"#241629",outfit:"#9864ad"},
+ abd:{name:"عبد الواحد",role:"رفيق آية",hair:"#30252a",outfit:"#456d83"},
+ amouna:{name:"أمونة",role:"أخت آية",hair:"#3b2430",outfit:"#a36b83"},
+ rahmouna:{name:"رحمونة",role:"صديقة آية",hair:"#382a22",outfit:"#688b75"},
+ nour:{name:"نورهان",role:"صديقة آية",hair:"#2a203b",outfit:"#8a79b8"}
+};
+const outfits=[
+ {name:"الفستان البنفسجي",color:"#9864ad"},
+ {name:"الإطلالة الوردية",color:"#c9789d"},
+ {name:"الإطلالة الزرقاء",color:"#527fae"},
+ {name:"الإطلالة السوداء",color:"#403b53"}
+];
 
-function render(){
- if(current>=chapters.length){
-  document.getElementById("game").classList.add("hidden");
-  document.getElementById("ending").classList.remove("hidden");
-  document.getElementById("chapterLabel").textContent="اكتملت الرحلة";
-  document.getElementById("count").textContent="10 / 10";
-  document.getElementById("bar").style.width="100%";
-  return;
- }
- const c=chapters[current];
- document.getElementById("game").classList.remove("hidden");
- document.getElementById("ending").classList.add("hidden");
- document.getElementById("chapterLabel").textContent="الفصل "+(current+1);
- document.getElementById("chapterNumber").textContent="المرحلة "+(current+1);
- document.getElementById("count").textContent=current+" / 10";
- document.getElementById("bar").style.width=(current/10*100)+"%";
- document.getElementById("title").textContent=c.title;
- document.getElementById("story").textContent=c.story+"\n\n"+c.question;
- document.getElementById("feedback").textContent="";
- const box=document.getElementById("choices");
- box.innerHTML="";
- c.choices.forEach((choice,index)=>{
-  const b=document.createElement("button");
-  b.textContent=choice;
-  b.onclick=()=>choose(index);
-  box.appendChild(b);
+let current=0;
+let outfitIndex=0;
+let dialogueIndex=0;
+let answered=false;
+
+const $=id=>document.getElementById(id);
+
+function save(){
+ localStorage.setItem("ayoushtyyy_game",JSON.stringify({current,outfitIndex,finished:false}));
+}
+function load(){
+ try{return JSON.parse(localStorage.getItem("ayoushtyyy_game")||"null")}catch(e){return null}
+}
+function showGame(){
+ $("cover").classList.add("hidden");
+ $("ending").classList.add("hidden");
+ $("game").classList.remove("hidden");
+ render();
+}
+function start(){
+ current=0;dialogueIndex=0;answered=false;
+ save();showGame();
+}
+function makeAvatar(id){
+ const c=characters[id];
+ const hair=c.hair;
+ const outfit=id==="aya"?outfits[outfitIndex].color:c.outfit;
+ return `<div class="person">
+ <div class="avatar" style="--hair:${hair};--outfit:${outfit}">
+ <div class="hair"></div>
+ <div class="face"><i class="eye left"></i><i class="eye right"></i><i class="mouth"></i></div>
+ <div class="body"></div>
+ </div>
+ <div class="personName">${c.name}</div>
+ <div class="personRole">${c.role}</div>
+ </div>`;
+}
+function renderCast(people){
+ $("cast").innerHTML=people.map(makeAvatar).join("");
+}
+function renderOutfits(){
+ $("outfits").innerHTML=outfits.map((o,i)=>
+ `<button class="outfit ${i===outfitIndex?"selected":""}" data-outfit="${i}">${o.name}</button>`
+ ).join("");
+ document.querySelectorAll("[data-outfit]").forEach(btn=>{
+  btn.onclick=()=>{
+   outfitIndex=Number(btn.dataset.outfit);
+   save();renderOutfits();renderCast(stages[current].people);
+  };
  });
 }
-function choose(index){
- const c=chapters[current];
- const box=document.getElementById("choices");
- if(index===c.answer){
-  document.getElementById("feedback").textContent="✓ "+c.success;
-  box.innerHTML="";
-  const next=document.createElement("button");
-  next.textContent=current===9?"اكتشاف النهاية ✨":"الانتقال إلى الفصل التالي ←";
-  next.onclick=()=>{
-   current++;
-   localStorage.setItem("ayaProgress",current);
-   render();
-  };
-  box.appendChild(next);
+function renderDialogue(stage){
+ const line=stage.dialogue[dialogueIndex];
+ $("speaker").textContent=line[0];
+ $("speech").textContent=line[1];
+}
+function render(){
+ const s=stages[current];
+ dialogueIndex=0;answered=false;
+ $("stageNumber").textContent="المرحلة "+(current+1);
+ $("stageCount").textContent="من "+stages.length;
+ $("progressBar").style.width=((current)/stages.length*100)+"%";
+ $("scene").className="scene "+s.scene;
+ $("sceneTitle").textContent=s.place+" — "+s.title;
+ $("sceneDescription").textContent=s.desc;
+ renderCast(s.people);
+ renderDialogue(s);
+ $("choices").innerHTML="";
+ $("feedback").textContent="";
+ $("clue").textContent="📜 دفتر الأدلة: "+s.clue;
+ $("choices").innerHTML=`<button class="secondary" id="nextDialogue">متابعة الحوار ←</button>`;
+ $("nextDialogue").onclick=nextDialogue;
+ renderOutfits();
+}
+function nextDialogue(){
+ const s=stages[current];
+ dialogueIndex++;
+ if(dialogueIndex<s.dialogue.length){
+  renderDialogue(s);
  }else{
-  document.getElementById("feedback").textContent="ليس هذا هو الخيط الصحيح... حاولي التفكير في الأدلة مرة أخرى.";
+  $("choices").innerHTML="";
+  const q=document.createElement("p");
+  q.style.gridColumn="1/-1";
+  q.style.color="var(--gold)";
+  q.style.fontWeight="900";
+  q.textContent="🧩 "+s.question;
+  $("choices").appendChild(q);
+  s.choices.forEach((choice,i)=>{
+   const b=document.createElement("button");
+   b.className="choice";
+   b.textContent=choice;
+   b.onclick=()=>choose(i);
+   $("choices").appendChild(b);
+  });
+ }
+}
+function choose(index){
+ if(answered)return;
+ const s=stages[current];
+ if(index===s.answer){
+  answered=true;
+  $("feedback").textContent="✓ "+s.success;
+  $("choices").innerHTML="";
+  const b=document.createElement("button");
+  b.textContent=current===stages.length-1?"اكتملت المغامرة ✨":"المرحلة التالية ←";
+  b.style.gridColumn="1/-1";
+  b.onclick=nextStage;
+  $("choices").appendChild(b);
+ }else{
+  $("feedback").textContent="ليس هذا هو الحل. تذكّر الحوار والأدلة، وحاول مرة أخرى.";
+ }
+}
+function nextStage(){
+ if(current<stages.length-1){
+  current++;save();render();
+ }else{
+  localStorage.setItem("ayoushtyyy_game",JSON.stringify({current:0,outfitIndex,finished:true}));
+  $("game").classList.add("hidden");
+  $("ending").classList.remove("hidden");
  }
 }
 function restart(){
- current=0;
- localStorage.setItem("ayaProgress",0);
- render();
-}
-function resetProgress(){
- if(confirm("هل تريد إعادة اللعبة من البداية؟")){
-  restart();
+ if(confirm("هل تريد إعادة المغامرة من المرحلة الأولى؟")){
+  localStorage.removeItem("ayoushtyyy_game");
+  start();
  }
 }
-render();
+$("startBtn").onclick=start;
+$("continueBtn").onclick=()=>{
+ const data=load();
+ if(data&&!data.finished){
+  current=Math.min(data.current,stages.length-1);
+  outfitIndex=data.outfitIndex||0;
+  showGame();
+ }else start();
+};
+$("restartBtn").onclick=restart;
+$("playAgain").onclick=start;
+
+const saved=load();
+if(saved){
+ outfitIndex=saved.outfitIndex||0;
+ if(!saved.finished){
+  $("continueBtn").classList.remove("hidden");
+ }else{
+  $("continueBtn").textContent="ابدأ من جديد";
+ }
+}else{
+ $("continueBtn").classList.add("hidden");
+}
 </script>
 </body>
 </html>
