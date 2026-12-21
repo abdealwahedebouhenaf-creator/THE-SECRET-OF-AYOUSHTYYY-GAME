@@ -3,516 +3,987 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>سر آيوشتي | The Secret of Ayoushtyyy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>THE SECRET OF AYOUSHTYYY</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
-
-:root {
-  --gold:#f3cf87;
-  --cream:#fff4df;
-  --muted:#c9bfd0;
-  --panel:rgba(28,22,43,.88);
-}
 *{box-sizing:border-box}
-body{
-  margin:0;min-height:100vh;color:var(--cream);
-  font-family:'Cairo',sans-serif;
-  background:radial-gradient(ellipse at top,#453052 0%,#171326 55%,#0c0b17 100%);
+body{margin:0;background:#100e1b;color:#fff;font-family:Cairo,sans-serif;overflow:hidden}
+button{font-family:inherit;cursor:pointer;border:0;border-radius:12px;padding:10px 15px;font-weight:800;background:linear-gradient(135deg,#f2d39a,#c99562);color:#251a2a}
+button:active{transform:scale(.97)}
+#gameView{position:fixed;inset:0;width:100%;height:100%;display:block}
+#hud{position:fixed;inset:0;pointer-events:none}
+.panel{background:rgba(20,16,33,.88);border:1px solid #d7b77b55;border-radius:16px;padding:12px;backdrop-filter:blur(9px)}
+#top{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+#chapter{font-size:14px;font-weight:900;color:#f2d39a}
+#objective{font-size:11px;color:#e4d8ec;max-width:250px}
+#topButtons{display:flex;gap:6px;pointer-events:auto;flex-wrap:wrap}
+#topButtons button{font-size:11px;padding:8px 10px}
+#hint{position:absolute;top:83px;left:50%;transform:translateX(-50%);text-align:center;font-size:12px;color:#fff;background:#171225c9;padding:8px 14px;border-radius:30px;white-space:nowrap}
+#interaction{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);pointer-events:auto;min-width:130px}
+#dialogueBox{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);width:min(650px,calc(100% - 24px));pointer-events:auto;display:none}
+#speaker{color:#f2d39a;font-weight:900;margin-bottom:5px}
+#dialogueText{line-height:1.8;font-size:14px}
+#dialogueNext{margin-top:10px}
+#choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#choices button{flex:1;min-width:130px;background:#443451;color:white;border:1px solid #aa8cba}
+#toast{position:absolute;top:125px;left:50%;transform:translateX(-50%);background:#241c32eF;border:1px solid #e4c98c;padding:10px 16px;border-radius:12px;display:none;text-align:center;font-size:13px;max-width:90%}
+#bottomLeft{position:absolute;bottom:15px;left:12px;pointer-events:auto;display:flex;gap:7px}
+#bottomLeft button{font-size:11px;background:#332641;color:white;border:1px solid #9d7ba8}
+#movePad{position:absolute;bottom:18px;right:14px;display:grid;grid-template-columns:46px 46px 46px;grid-template-rows:46px 46px;gap:4px;pointer-events:auto}
+#movePad button{padding:0;background:#281f3dbb;color:white;border:1px solid #d4b78b99;font-size:19px;touch-action:none}
+#movePad .up{grid-column:2;grid-row:1}
+#movePad .left{grid-column:1;grid-row:2}
+#movePad .down{grid-column:2;grid-row:2}
+#movePad .right{grid-column:3;grid-row:2}
+#cover,#wardrobe,#journal,#ending,#errorBox{
+ position:fixed;z-index:10;inset:0;display:flex;align-items:center;justify-content:center;
+ background:radial-gradient(circle at 50% 30%,#554061,#171326 60%,#090812);
+ padding:18px;
 }
-button{font-family:inherit;cursor:pointer}
-#app{max-width:1100px;margin:auto;padding:20px}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.logo{font-size:19px;font-weight:900;color:var(--gold);letter-spacing:1px}
-.small{color:var(--muted);font-size:12px}
-.panel{
- background:var(--panel);border:1px solid #79658a66;
- border-radius:22px;padding:20px;box-shadow:0 15px 45px #0005;
+#cover .card,#wardrobe .card,#journal .card,#ending .card,#errorBox .card{
+ width:min(650px,100%);max-height:90vh;overflow:auto;text-align:center;
+ background:#20192e;border:1px solid #d6b67c88;border-radius:25px;padding:25px;
+ box-shadow:0 20px 80px #0009;
 }
-h1,h2,h3,p{margin-top:0}
-h1{font-size:clamp(27px,5vw,48px);color:var(--gold)}
-h2{color:var(--gold)}
-button{
- border:0;border-radius:13px;padding:12px 18px;
- background:linear-gradient(135deg,#f3cf87,#d99c5d);
- color:#25172a;font-weight:900;transition:.2s;
-}
-button:hover{transform:translateY(-2px);filter:brightness(1.08)}
-button.secondary{background:#473653;color:#fff;border:1px solid #846b8c}
-button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+#cover h1{font-size:clamp(28px,7vw,55px);color:#f2d39a;margin:10px}
+#cover p{color:#e3d8e9;line-height:2}
+.coverIcon{font-size:65px}
+.row{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+.secondary{background:#453451;color:#fff;border:1px solid #8d719c}
 .hidden{display:none!important}
-#cover{text-align:center;padding:45px 20px;margin-top:25px}
-.cover-symbol{font-size:75px;margin:15px}
-.cover-sub{max-width:650px;margin:0 auto 25px;color:#ddd0e4;line-height:2}
-.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-#game{margin-top:20px}
-.topline{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
-.progress{height:8px;background:#ffffff18;border-radius:20px;overflow:hidden;margin:14px 0 20px}
-.progress div{height:100%;background:linear-gradient(90deg,#c58bce,#f3cf87);transition:width .4s}
-.scene{
- min-height:220px;border-radius:20px;position:relative;overflow:hidden;
- padding:20px;display:flex;align-items:flex-end;
- background:linear-gradient(145deg,#35314f,#171a2d);
- border:1px solid #ffffff25;
-}
-.scene::before,.scene::after{content:"";position:absolute;border-radius:50%;filter:blur(2px)}
-.scene::before{width:190px;height:190px;background:#ffffff0b;top:-60px;left:10%}
-.scene::after{width:130px;height:130px;background:#d6a7e322;top:30px;right:10%}
-.scene.library{background:linear-gradient(120deg,#493b36,#171d31 70%)}
-.scene.basement{background:linear-gradient(120deg,#252b39,#11111c 75%)}
-.scene.mansion{background:linear-gradient(120deg,#49334f,#171528 75%)}
-.scene.mirror{background:linear-gradient(120deg,#39445c,#17172e 75%)}
-.scene.book{background:linear-gradient(120deg,#55403e,#221b32 75%)}
-.sceneText{position:relative;z-index:1}
-.sceneText h2{font-size:25px;margin-bottom:5px}
-.sceneText p{margin:0;color:#e2d8e9}
-.cast{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:20px 0}
-.person{width:125px;text-align:center}
-.avatar{
- width:90px;height:110px;margin:auto auto 7px;position:relative;
-}
-.hair{
- position:absolute;z-index:2;top:3px;left:12px;width:66px;height:47px;
- background:var(--hair,#38243a);border-radius:48% 48% 35% 35%;
-}
-.hair::after{content:"";position:absolute;width:17px;height:42px;background:inherit;right:-3px;top:25px;border-radius:0 0 14px 14px}
-.face{
- position:absolute;z-index:3;top:20px;left:20px;width:50px;height:57px;
- background:#e8b99d;border-radius:42% 42% 48% 48%;
-}
-.eye{position:absolute;top:24px;width:5px;height:6px;border-radius:50%;background:#332333}
-.eye.left{left:11px}.eye.right{right:11px}
-.mouth{position:absolute;bottom:10px;left:21px;width:9px;height:5px;border-bottom:2px solid #8d4d58;border-radius:50%}
-.body{
- position:absolute;z-index:1;top:70px;left:7px;width:76px;height:40px;
- background:var(--outfit,#785a9b);border-radius:24px 24px 10px 10px;
-}
-.personName{font-weight:900;color:var(--gold);font-size:13px}
-.personRole{font-size:11px;color:#c9bfd0}
-.dialogue{margin-top:15px;display:flex;gap:13px;align-items:flex-start}
-.speaker{
- min-width:75px;color:var(--gold);font-weight:900;
- background:#ffffff0c;border:1px solid #ffffff18;border-radius:12px;padding:10px;text-align:center;
-}
-.speech{
- flex:1;background:#ffffff0c;border:1px solid #ffffff18;
- padding:14px 16px;border-radius:5px 18px 18px 18px;line-height:1.9;
-}
-.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
-.choice{
- text-align:right;background:#332b45;color:#fff;border:1px solid #766084;
- line-height:1.7;font-weight:600;
-}
-.choice:hover{background:#554267}
-#feedback{margin-top:14px;min-height:28px;color:var(--gold);font-weight:700}
-#wardrobe{margin-top:20px}
-.outfits{display:flex;gap:10px;flex-wrap:wrap}
-.outfit{background:#332b45;color:white;border:1px solid #80698d}
-.outfit.selected{outline:2px solid var(--gold)}
-.notes{margin-top:20px;color:#d5c9df;font-size:13px;line-height:1.8}
-#ending{text-align:center;margin-top:25px;padding:35px 20px}
+.outfits{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:15px}
+.outfits button{background:#40314e;color:#fff;border:1px solid #8e739c}
+.outfits button.active{outline:2px solid #f2d39a}
+#journalContent{text-align:right;line-height:2;color:#e6d9ed}
+#progress{height:7px;background:#ffffff22;border-radius:20px;overflow:hidden;margin-top:8px}
+#progressFill{height:100%;width:0;background:linear-gradient(90deg,#a77bc2,#f2d39a)}
+#loading{position:fixed;z-index:20;inset:0;background:#100e1b;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}
 @media(max-width:600px){
- #app{padding:12px}.panel{padding:15px}
- .choices{grid-template-columns:1fr}
- .scene{min-height:180px}
- .person{width:100px}
- .avatar{transform:scale(.9);transform-origin:bottom center;margin-bottom:0}
- .dialogue{gap:7px}.speaker{min-width:62px;padding:8px;font-size:12px}
+ #objective{max-width:145px}
+ #topButtons button{font-size:10px;padding:7px}
+ #dialogueText{font-size:13px}
+ #movePad{transform:scale(.9);transform-origin:bottom right}
+ #interaction{bottom:105px}
+ #bottomLeft{bottom:105px}
 }
 </style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"
+  }
+}
+</script>
 </head>
 <body>
-<div id="app">
-<header>
- <div class="logo">✦ THE SECRET OF AYOUSHTYYY ✦</div>
- <div class="small">حكاية آية • لعبة مغامرة وغموض</div>
-</header>
 
-<section id="cover" class="panel">
- <div class="cover-symbol">📖 ✨</div>
- <h1>سر آيوشتي</h1>
- <p class="cover-sub">
- هناك كتب لا تُكتب بالحبر، بل بالذكريات...
- وفي ليلة هادئة، وجدت آية كتابًا يحمل اسمها.
- لكن الغريب أن صفحاته كانت تعرف أشياء لم تحدث بعد.
- هل تجرؤ على اكتشاف السر معها؟
- </p>
- <div class="actions">
-  <button id="startBtn">ابدأ المغامرة</button>
-  <button id="continueBtn" class="secondary">متابعة الرحلة</button>
- </div>
- <p class="small" style="margin-top:18px">تُحفظ مغامرتك تلقائيًا على هذا الجهاز.</p>
-</section>
+<div id="loading"><div><div style="font-size:45px">✨</div><h2>جاري تجهيز عالم آيوشتي...</h2><p>لحظات ونبدأ المغامرة</p></div></div>
+<canvas id="gameView"></canvas>
 
-<section id="game" class="hidden">
- <div class="panel">
-  <div class="topline">
-   <div><strong id="stageNumber">المرحلة 1</strong> <span class="small" id="stageCount"></span></div>
-   <button class="secondary" id="restartBtn">إعادة من البداية ↻</button>
+<div id="hud" class="hidden">
+ <div id="top">
+  <div class="panel">
+   <div id="chapter">المرحلة الأولى</div>
+   <div id="objective">استكشفي المكان وابحثي عن الرسالة.</div>
+   <div id="progress"><div id="progressFill"></div></div>
   </div>
-  <div class="progress"><div id="progressBar"></div></div>
-  <div class="scene" id="scene">
-   <div class="sceneText">
-    <h2 id="sceneTitle"></h2>
-    <p id="sceneDescription"></p>
-   </div>
+  <div id="topButtons">
+   <button id="wardrobeBtn">👗 الملابس</button>
+   <button id="journalBtn">📜 الأدلة</button>
+   <button id="soundBtn">♫ الصوت</button>
   </div>
-  <div class="cast" id="cast"></div>
-  <div class="dialogue">
-   <div class="speaker" id="speaker"></div>
-   <div class="speech" id="speech"></div>
-  </div>
-  <div class="choices" id="choices"></div>
-  <div id="feedback"></div>
-  <div class="notes" id="clue"></div>
  </div>
 
- <div class="panel" id="wardrobe">
-  <h3>👗 خزانة آية</h3>
-  <p class="small">اختاري إطلالة آية قبل مواصلة الرحلة. يمكنك تغييرها في أي وقت.</p>
-  <div class="outfits" id="outfits"></div>
- </div>
-</section>
+ <div id="hint">تحركي باستخدام WASD أو الأسهم، واقتربي من الأشياء للتفاعل</div>
+ <div id="toast"></div>
 
-<section id="ending" class="panel hidden">
- <div style="font-size:65px">🪞✨</div>
- <h1>انتهت الرحلة... أم بدأت؟</h1>
- <p style="line-height:2;color:#e5d9ec">
- لقد وصلت آية ورفاقها إلى الحقيقة، لكن المرآة لم تكشف كل شيء.
- في آخر صفحة من الكتاب ظهرت جملة لم تكن موجودة من قبل:
- </p>
- <h2>«بعض الأسرار لا تنتهي... بل تنتظر من يقرأها مرة أخرى.»</h2>
- <p>شكرًا لك على خوض مغامرة سر آيوشتي.</p>
- <button id="playAgain">العودة إلى البداية</button>
-</section>
+ <div id="bottomLeft">
+  <button id="talkBtn">E • تفاعل</button>
+  <button id="nextBtn" class="hidden">متابعة الحوار</button>
+ </div>
+
+ <div id="movePad">
+  <button class="up" data-move="forward">▲</button>
+  <button class="left" data-move="left">◀</button>
+  <button class="down" data-move="back">▼</button>
+  <button class="right" data-move="right">▶</button>
+ </div>
+
+ <div id="dialogueBox" class="panel">
+  <div id="speaker"></div>
+  <div id="dialogueText"></div>
+  <button id="dialogueNext">متابعة ←</button>
+  <div id="choices"></div>
+ </div>
 </div>
 
-<script>
+<div id="cover">
+ <div class="card">
+  <div class="coverIcon">📖 ✨ 🪞</div>
+  <h1>سر آيوشتي</h1>
+  <h3 style="color:#d8b9e7">THE SECRET OF AYOUSHTYYY</h3>
+  <p>رحلة ثلاثية الأبعاد مليئة بالغموض والأسرار. تحكمي بآية، استكشفي الأماكن، تحدثي مع الأصدقاء، واجمعي الأدلة حتى تصلي إلى الحقيقة.</p>
+  <div class="row">
+   <button id="newGame">ابدأ مغامرة جديدة</button>
+   <button id="continueGame" class="secondary">متابعة الرحلة</button>
+  </div>
+  <p style="font-size:11px">الحركة: WASD أو الأسهم • التفاعل: E • الحوار: F</p>
+ </div>
+</div>
+
+<div id="wardrobe" class="hidden">
+ <div class="card">
+  <h2 style="color:#f2d39a">👗 خزانة آية</h2>
+  <p>اختاري ملابس آية. سيتغير مظهر شخصيتها في العالم ثلاثي الأبعاد.</p>
+  <div class="outfits" id="outfitList"></div>
+  <p><button id="closeWardrobe">حفظ وإغلاق</button></p>
+ </div>
+</div>
+
+<div id="journal" class="hidden">
+ <div class="card">
+  <h2 style="color:#f2d39a">📜 دفتر الأدلة</h2>
+  <div id="journalContent"></div>
+  <p><button id="closeJournal">إغلاق الدفتر</button></p>
+ </div>
+</div>
+
+<div id="ending" class="hidden">
+ <div class="card">
+  <div style="font-size:65px">🪞✨</div>
+  <h1 style="color:#f2d39a">النهاية... أم البداية؟</h1>
+  <p style="line-height:2">وصلت آية ورفاقها إلى نهاية الرحلة، لكن الكتاب لم يغلق سره بالكامل.</p>
+  <h2 style="color:#e4c98c">«بعض الأسرار لا تنتهي، بل تنتظر من يقرأها من جديد.»</h2>
+  <button id="again">العودة إلى البداية</button>
+ </div>
+</div>
+
+<div id="errorBox" class="hidden">
+ <div class="card">
+  <h2 style="color:#f2d39a">تعذر تشغيل العالم ثلاثي الأبعاد</h2>
+  <p id="errorText">قد يكون المتصفح لا يدعم WebGL أو أن الاتصال بمحرك Three.js غير متاح.</p>
+  <button onclick="location.reload()">إعادة المحاولة</button>
+ </div>
+</div>
+
+<script type="module">
+import * as THREE from "three";
+
+/* ---------------- إعداد اللعبة ---------------- */
+
+const $ = id => document.getElementById(id);
+
+const outfits = [
+ {name:"البنفسجي الملكي",shirt:0x79509b,skirt:0x49315e},
+ {name:"الوردي الهادئ",shirt:0xd47caa,skirt:0x884d79},
+ {name:"الأزرق السماوي",shirt:0x4e86b4,skirt:0x304e78},
+ {name:"الأسود الأنيق",shirt:0x393342,skirt:0x24202d},
+ {name:"الأبيض الذهبي",shirt:0xe8d9bd,skirt:0xa68b5b}
+];
+
+const people = {
+ aya:{name:"آية",hair:0x30202b,skin:0xe7b99c,shirt:0x79509b,skirt:0x49315e},
+ abd:{name:"عبد الواحد",hair:0x29232a,skin:0xc98f75,shirt:0x456e88,skirt:0x303d55},
+ amouna:{name:"أمونة",hair:0x432938,skin:0xe7b99c,shirt:0xa55e82,skirt:0x6d3d5b},
+ rahmouna:{name:"رحمونة",hair:0x38271e,skin:0xdca78d,shirt:0x628d70,skirt:0x3f634e},
+ nour:{name:"نورهان",hair:0x282039,skin:0xe6b49b,shirt:0x8874b1,skirt:0x53416d}
+};
+
 const stages = [
 {
- title:"رسالة عند منتصف الليل", place:"غرفة آية", scene:"",
- desc:"في ليلة هادئة، وصل إلى آية ظرف قديم. لم يكن عليه اسم المرسل، بل علامة تشبه نجمة داخل دائرة.",
- people:["aya","abd"],
- dialogue:[
- ["آية","ما هذا الظرف؟ لا أتذكر أنني طلبت شيئًا."],
- ["عبد الواحد","انظري إلى العلامة... تبدو كأنها تشير إلى مكان ما."],
- ["آية","هناك ورقة بالداخل! مكتوب عليها: ابحثي عن الباب الذي لا يراه الجميع."]
+ title:"رسالة عند منتصف الليل",place:"غرفة آية",theme:"home",
+ objective:"ابحثي عن الظرف الغامض قرب الطاولة.",
+ people:["abd"],
+ lines:[
+  ["آية","ما هذا الظرف؟ لم يكن هنا قبل قليل."],
+  ["عبد الواحد","انظري إلى العلامة المرسومة عليه. نجمة داخل دائرة."],
+  ["آية","هناك رسالة تقول: ابحثي عن الباب الذي لا يراه الجميع."],
+  ["عبد الواحد","ربما علينا تفتيش الغرفة والعثور على أول دليل."]
  ],
- question:"ما أول شيء يجب أن تفعله آية؟",
- choices:["تبحث عن العلامة في الغرفة","تمزق الرسالة","تتجاهل الظرف","تغادر دون تفكير"],
+ question:"أين تبحث آية أولًا؟",
+ choices:["خلف إطار الصورة","داخل النافذة","تحت السجادة"],
  answer:0,
- success:"وجدت آية خلف إطار الصورة علامة صغيرة تشبه مفتاحًا. كان هذا أول خيط.",
- clue:"الدليل الأول: علامة النجمة داخل الدائرة."
+ clue:"الرسالة الأولى: نجمة داخل دائرة. هذه العلامة ستتكرر.",
+ object:"الظرف القديم",objectType:"letter",objectColor:0xd8bd8d
 },
 {
- title:"الممر الصامت", place:"الممر القديم", scene:"",
- desc:"قاد المفتاح آية وعبد الواحد إلى ممر قديم. كانت الصور على الجدران تتحرك قليلًا كلما ابتعدا عنها.",
- people:["aya","abd","nour"],
- dialogue:[
- ["نورهان","انتظرا! لاحظت شيئًا في الصور."],
- ["آية","كل الصور تشير إلى الباب نفسه."],
- ["عبد الواحد","إذن علينا فهم ترتيبها قبل أن نفتح الباب."]
+ title:"الممر الصامت",place:"الممر القديم",theme:"hall",
+ objective:"اقتربي من الصور واكتشفي ترتيبها.",
+ people:["abd","nour"],
+ lines:[
+  ["نورهان","لاحظت أن الصور تتحرك عندما نبتعد عنها."],
+  ["آية","كلها تشير إلى الباب نفسه!"],
+  ["عبد الواحد","انظري إلى تواريخ الصور. ربما يوجد ترتيب بينها."],
+  ["نورهان","الصورة الأخيرة تخفي شيئًا خلف إطارها."]
  ],
- question:"ما الشيء الذي يجب أن تنتبه إليه آية؟",
- choices:["ترتيب الصور واتجاهها","لون الأرضية فقط","عدد النوافذ","العودة إلى المنزل"],
+ question:"ما الذي يجب أن نرتبه؟",
+ choices:["الصور حسب تواريخها","الأبواب حسب حجمها","النوافذ حسب لونها"],
  answer:0,
- success:"اكتشفت آية أن الصور مرتبة حسب السنوات، وأن آخر صورة تخفي مفتاحًا.",
- clue:"الدليل الثاني: صورة تحمل تاريخًا غير مكتمل."
+ clue:"الصورة القديمة تحمل تاريخًا ناقصًا، وهو مفتاح المرحلة القادمة.",
+ object:"الصورة القديمة",objectType:"picture",objectColor:0xb58d66
 },
 {
- title:"الكتاب الذي يتنفس", place:"المكتبة الغامضة", scene:"library",
- desc:"وصلت المجموعة إلى مكتبة لا يظهر لها باب من الخارج. في الوسط كتاب ضخم، تتحرك صفحاته وكأن نسمة هواء تمر بينها.",
- people:["aya","abd","rahmouna"],
- dialogue:[
- ["آية","هذا هو الكتاب الذي رأيته في الرسالة!"],
- ["عبد الواحد","لكن لماذا توجد إضاءة تخرج من بين صفحاته؟"],
- ["رحمونة","آية... هل تسمعينني؟ أنا هنا، داخل الكتاب!"],
- ["آية","رحمونة؟ كيف وصلتِ إلى هناك؟"],
- ["رحمونة","لا وقت للشرح. ابحثوا عن الصفحة التي لا تحمل رقمًا."]
+ title:"الكتاب الذي يتنفس",place:"المكتبة الغامضة",theme:"library",
+ objective:"اقتربي من الكتاب الكبير الموجود في وسط المكتبة.",
+ people:["abd","rahmouna"],
+ lines:[
+  ["آية","هذا هو الكتاب الذي رأيته في الرسالة!"],
+  ["عبد الواحد","صفحات الكتاب تتحرك وحدها."],
+  ["رحمونة","آية! هل تسمعينني؟ أنا هنا، داخل الكتاب!"],
+  ["آية","رحمونة؟ كيف وصلتِ إلى هناك؟"],
+  ["رحمونة","ابحثوا عن الصفحة التي لا تحمل رقمًا. إنها الطريق للخروج."]
  ],
- question:"أي صفحة يجب أن يبحث عنها الأصدقاء؟",
- choices:["الصفحة التي لا تحمل رقمًا","أول صفحة","آخر صفحة","الصفحة ذات اللون الأحمر"],
+ question:"أي صفحة يجب أن نبحث عنها؟",
+ choices:["الصفحة التي لا تحمل رقمًا","أول صفحة","آخر صفحة"],
  answer:0,
- success:"ظهرت صفحة بيضاء، ثم تشكلت عليها خريطة تقود إلى مكان التحقيق.",
- clue:"الدليل الثالث: خريطة مخفية داخل الكتاب."
+ clue:"خريطة المكتبة المخفية داخل الكتاب تقود إلى القبو.",
+ object:"الكتاب السحري",objectType:"book",objectColor:0x6b3548
 },
 {
- title:"التحقيق في القبو", place:"قبو التحقيق", scene:"basement",
- desc:"في أسفل القصر وجد الجميع غرفة تحقيق قديمة. على الجدار لوحة أدلة، وفي وسطها ملف يحمل سؤالًا واحدًا: من تكون صاحبة الرسائل؟",
- people:["aya","abd","amouna","rahmouna","nour"],
- dialogue:[
- ["أمونة","لا تتسرعي يا آية. علينا جمع الأدلة أولًا."],
- ["نورهان","وجدت ورقة عليها توقيع غريب."],
- ["رحمونة","وهذه صورة قديمة، لكنها لا تشبه بقية الصور."],
- ["عبد الواحد","هناك دليل يبدو واضحًا أكثر من اللازم."],
- ["آية","ربما يريد أحدهم أن نصدق شيئًا غير صحيح."]
+ title:"التحقيق في القبو",place:"قبو التحقيق",theme:"basement",
+ objective:"اقتربي من لوحة الأدلة واجمعي المعلومات.",
+ people:["abd","amouna","rahmouna","nour"],
+ lines:[
+  ["أمونة","لا تتسرعي يا آية. علينا جمع الأدلة أولًا."],
+  ["نورهان","وجدت ورقة تحمل توقيعًا غريبًا."],
+  ["رحمونة","وهذه صورة قديمة لا تشبه بقية الصور."],
+  ["عبد الواحد","هناك دليل يبدو واضحًا أكثر من اللازم."],
+  ["آية","ربما يريد أحدهم أن نصدق شيئًا غير صحيح."],
+  ["أمونة","قارني التوقيع بالرسائل الأصلية قبل اتخاذ القرار."]
  ],
- question:"ما التصرف الصحيح عند ظهور دليل مشبوه؟",
- choices:["التحقق منه ومقارنته ببقية الأدلة","اعتماده فورًا","إخفاؤه عن الجميع","تمزيق لوحة الأدلة"],
+ question:"كيف نتصرف مع التوقيع المشبوه؟",
+ choices:["نتحقق منه ونقارنه بالأدلة","نعتمده فورًا","نخفيه عن الجميع"],
  answer:0,
- success:"اكتشفوا أن التوقيع مزيف! كان الدليل مصممًا ليقودهم إلى هوية خاطئة.",
- clue:"الدليل الرابع: التوقيع مزيف. لا تثقوا بأول إجابة."
+ clue:"اكتشف الجميع أن التوقيع مزيف. ليس كل دليل ظاهر هو دليل صحيح.",
+ object:"لوحة الأدلة",objectType:"board",objectColor:0x72513e
 },
 {
- title:"مرآة القصر", place:"قاعة المرايا", scene:"mirror",
- desc:"في قصر قديم، رافقت أمونة آية إلى مرآة ضخمة. لم تكن المرآة تعكس الحاضر فقط، بل تعرض احتمالات لما قد يحدث في المستقبل.",
- people:["aya","amouna","abd"],
- dialogue:[
- ["أمونة","سأبقى بجانبك. لا نعرف ما الذي يمكن أن تفعله هذه المرآة."],
- ["آية","انظري! انعكاسي لا يتحرك مثلي."],
- ["عبد الواحد","ربما علينا حل لغز الانعكاس قبل لمس المرآة."],
- ["آية","هناك شيء مختلف في انعكاس اليدين..."]
+ title:"مرآة القصر",place:"قاعة المرايا",theme:"mirror",
+ objective:"اقتربي من المرآة الكبيرة ولاحظي انعكاسك.",
+ people:["amouna","abd"],
+ lines:[
+  ["أمونة","سأبقى بجانبك يا آية. لا نعرف ما الذي تستطيع المرآة فعله."],
+  ["آية","انظري! انعكاسي لا يتحرك مثلي."],
+  ["عبد الواحد","ربما تعرض المرآة احتمالات المستقبل."],
+  ["آية","هناك رمز يظهر في الانعكاس فقط!"],
+  ["أمونة","ابحثي عن الاختلاف بين الحركة وانعكاسها."]
  ],
- question:"ما الذي يجب أن تبحث عنه آية في المرآة؟",
- choices:["الاختلاف بين الحركة وانعكاسها","إطار المرآة فقط","لون القاعة","الباب خلفها"],
+ question:"ما الذي يجب أن نبحث عنه؟",
+ choices:["الاختلاف بين الحركة والانعكاس","إطار المرآة","لون القاعة"],
  answer:0,
- success:"رفعت آية يدها اليسرى، لكن انعكاسها أشار إلى رمز مخفي. انفتح ممر سري.",
- clue:"الدليل الخامس: المرآة تكشف احتمالات المستقبل، لا حقيقة واحدة."
+ clue:"المرآة تعرض احتمالات المستقبل، وليست حقيقة واحدة مؤكدة.",
+ object:"مرآة المستقبل",objectType:"mirror",objectColor:0x8eb9d6
 },
 {
- title:"القصر المنسي", place:"الجناح الشرقي", scene:"mansion",
- desc:"قاد الممر المجموعة إلى جناح مهجور. على الطاولة رسائل قديمة وصندوق مغلق، وفوقه عبارة: الذاكرة مفتاح الأبواب.",
- people:["aya","abd","amouna","nour"],
- dialogue:[
- ["نورهان","هذه الرسائل تبدو كأنها كُتبت في أوقات مختلفة."],
- ["أمونة","ربما علينا ترتيبها حسب الأحداث."],
- ["آية","هناك جملة تتكرر في كل رسالة: تذكّروا البداية."]
+ title:"القصر المنسي",place:"الجناح الشرقي",theme:"mansion",
+ objective:"اقتربي من الصندوق القديم.",
+ people:["abd","amouna","nour"],
+ lines:[
+  ["نورهان","هذه الرسائل كُتبت في أوقات مختلفة."],
+  ["أمونة","ربما علينا ترتيبها حسب الأحداث."],
+  ["آية","تتكرر جملة واحدة في كل رسالة: تذكروا البداية."],
+  ["عبد الواحد","لنفتح الصندوق بعد ترتيب الرسائل."]
  ],
- question:"كيف يمكن ترتيب الرسائل؟",
- choices:["حسب تسلسل الأحداث والتواريخ","حسب طول الرسالة","حسب لون الورق","بشكل عشوائي"],
+ question:"كيف نرتب الرسائل؟",
+ choices:["حسب تسلسل الأحداث والتواريخ","حسب طول الرسالة","بشكل عشوائي"],
  answer:0,
- success:"عندما رتبت آية الرسائل، ظهر رقم الصندوق المخفي.",
- clue:"الدليل السادس: ترتيب الذكريات يكشف الطريق."
+ clue:"ترتيب الذكريات كشف رقم الصندوق المخفي.",
+ object:"الصندوق المنسي",objectType:"chest",objectColor:0x9a7446
 },
 {
- title:"الغرفة السابعة", place:"الغرفة السرية", scene:"basement",
- desc:"خلف الصندوق باب صغير يقود إلى غرفة تحمل الرقم سبعة. كانت هناك سبعة مصابيح، لكن واحدًا فقط يضيء كلما اقتربت آية.",
- people:["aya","abd","rahmouna"],
- dialogue:[
- ["رحمونة","انظروا إلى المصابيح! إنها تستجيب لخطواتنا."],
- ["عبد الواحد","ربما كل مصباح يمثل مرحلة مررنا بها."],
- ["آية","إذن علينا تذكر ترتيب الأدلة."]
+ title:"الغرفة السابعة",place:"الغرفة السرية",theme:"basement",
+ objective:"اقتربي من المصابيح السبعة.",
+ people:["abd","rahmouna"],
+ lines:[
+  ["رحمونة","انظروا إلى المصابيح! إنها تستجيب لخطواتنا."],
+  ["عبد الواحد","ربما كل مصباح يمثل مرحلة مررنا بها."],
+  ["آية","إذن علينا تذكر ترتيب الأدلة."]
  ],
- question:"أي طريقة تساعدهم على تشغيل المصابيح؟",
- choices:["تذكر ترتيب الأدلة السابقة","إطفاء جميع المصابيح","الضغط عليها عشوائيًا","مغادرة الغرفة"],
+ question:"كيف نشغّل المصابيح؟",
+ choices:["نتذكر ترتيب الأدلة السابقة","نضغط عشوائيًا","نطفئها كلها"],
  answer:0,
- success:"أضاءت المصابيح بالتتابع، وانكشف درج صغير بداخله مفتاح فضي.",
- clue:"الدليل السابع: المفتاح الفضي."
+ clue:"المفتاح الفضي ظهر بعد تذكر ترتيب الأدلة.",
+ object:"المصابيح السبعة",objectType:"lamps",objectColor:0xf2c76f
 },
 {
- title:"رسالة من الماضي", place:"الأرشيف القديم", scene:"library",
- desc:"وجدت آية رسالة مكتوبة بخط مألوف. لم تكن الرسالة تخبرهم بما سيحدث، بل تذكرهم بحدث قديم نسي الجميع تفاصيله.",
- people:["aya","amouna","nour"],
- dialogue:[
- ["أمونة","هذا الخط... أشعر أنني رأيته من قبل."],
- ["نورهان","هناك جملة ناقصة في نهاية الرسالة."],
- ["آية","ربما تكملها الذكريات التي جمعناها."]
+ title:"رسالة من الماضي",place:"الأرشيف القديم",theme:"library",
+ objective:"افحصي الرسالة القديمة فوق المكتب.",
+ people:["amouna","nour"],
+ lines:[
+  ["أمونة","هذا الخط يبدو مألوفًا بالنسبة إلي."],
+  ["نورهان","هناك جملة ناقصة في نهاية الرسالة."],
+  ["آية","ربما تكملها الذكريات التي جمعناها."],
+  ["أمونة","لا تنسي ما تعلمناه منذ بداية الرحلة."]
  ],
- question:"ما أفضل طريقة لفهم الرسالة؟",
- choices:["ربطها بالأدلة والذكريات السابقة","تخمين نهايتها","تجاهل الجزء الناقص","البحث عن رسالة جديدة فقط"],
+ question:"كيف نفهم الرسالة؟",
+ choices:["نربطها بالأدلة والذكريات","نخمن النهاية","نتجاهل الجزء الناقص"],
  answer:0,
- success:"اكتملت الجملة: الحقيقة كانت أمامكم منذ البداية، لكنكم لم تنظروا إليها.",
- clue:"الدليل الثامن: الإجابة موجودة في تفاصيل البداية."
+ clue:"الحقيقة كانت أمامكم منذ البداية، لكنكم لم تنظروا إليها.",
+ object:"رسالة الماضي",objectType:"scroll",objectColor:0xcdb88c
 },
 {
- title:"المفتاح الأخير", place:"باب الحقيقة", scene:"mansion",
- desc:"وصل الأصدقاء إلى باب ضخم لا يقبل إلا المفتاح الفضي. لكن على الباب ثلاثة رموز تشبه العلامات التي ظهرت منذ بداية الرحلة.",
- people:["aya","abd","amouna","rahmouna","nour"],
- dialogue:[
- ["عبد الواحد","كل الرموز التي رأيناها هنا."],
- ["رحمونة","الكتاب، والمرآة، والنجمة."],
- ["أمونة","لا تختاروا بسرعة. تذكروا ترتيب ظهورها."],
- ["آية","الآن فهمت... كل مرحلة كانت تقود إلى هذه اللحظة."]
+ title:"المفتاح الأخير",place:"باب الحقيقة",theme:"mansion",
+ objective:"اقتربي من الباب ذي الرموز الثلاثة.",
+ people:["abd","amouna","rahmouna","nour"],
+ lines:[
+  ["عبد الواحد","كل الرموز التي رأيناها موجودة هنا."],
+  ["رحمونة","الكتاب والمرآة والنجمة."],
+  ["أمونة","تذكروا ترتيب ظهورها."],
+  ["آية","النجمة كانت بداية الطريق."]
  ],
  question:"ما الرمز الذي بدأ به اللغز؟",
- choices:["النجمة داخل الدائرة","المرآة","الكتاب","المفتاح الفضي"],
+ choices:["النجمة داخل الدائرة","المرآة","الكتاب"],
  answer:0,
- success:"دار المفتاح، وانفتح الباب ببطء. خلفه غرفة مليئة بالصفحات البيضاء.",
- clue:"الدليل التاسع: النجمة هي بداية الطريق."
+ clue:"النجمة هي بداية الطريق. المفتاح الأخير يفتح قاعة الحقيقة.",
+ object:"باب الحقيقة",objectType:"door",objectColor:0xcaa15e
 },
 {
- title:"الحقيقة الأخيرة", place:"قاعة المرايا الكبرى", scene:"mirror",
- desc:"داخل القاعة الأخيرة، لم يجدوا شخصًا ينتظرهم، بل كتابًا مفتوحًا وصفحة تحمل أسماءهم جميعًا. ثم ظهرت جملة جديدة أمام آية.",
- people:["aya","abd","amouna","rahmouna","nour"],
- dialogue:[
- ["آية","كل هذه الرحلة كانت مكتوبة هنا؟"],
- ["نورهان","لكن من كتبها؟"],
- ["رحمونة","انظروا إلى الصفحة الأخيرة... هناك شيء يتحرك."],
- ["أمونة","مهما كانت الإجابة، فقد وصلنا معًا."],
- ["عبد الواحد","ربما لم يكن السر في الكتاب نفسه، بل في الأشخاص الذين جمعهم."]
+ title:"الحقيقة الأخيرة",place:"قاعة المرايا الكبرى",theme:"mirror",
+ objective:"اقتربي من الكتاب الأخير واكتشفي الرسالة.",
+ people:["abd","amouna","rahmouna","nour"],
+ lines:[
+  ["آية","كل هذه الرحلة كانت مكتوبة هنا؟"],
+  ["نورهان","لكن من كتبها؟"],
+  ["رحمونة","انظروا إلى الصفحة الأخيرة... هناك شيء يتحرك."],
+  ["أمونة","مهما كانت الإجابة، فقد وصلنا معًا."],
+  ["عبد الواحد","ربما لم يكن السر في الكتاب، بل في الأشخاص الذين جمعهم."]
  ],
- question:"ما الذي جعل المجموعة تصل إلى الحقيقة؟",
- choices:["الثقة والتعاون وربط الأدلة","العمل منفردين","تجاهل كل الأدلة","اختيار أول تفسير"],
+ question:"ما الذي ساعد المجموعة على الوصول إلى الحقيقة؟",
+ choices:["الثقة والتعاون وربط الأدلة","العمل منفردين","تجاهل الأدلة"],
  answer:0,
- success:"انغلقت صفحات الكتاب، لكن على غلافه ظهرت كلمات جديدة: إلى اللقاء في الحكاية القادمة.",
- clue:"الرسالة السرية: أجمل الأسرار هي التي نكتشفها معًا."
+ clue:"الرسالة الأخيرة: أجمل الأسرار هي التي نكتشفها معًا.",
+ object:"الكتاب الأخير",objectType:"book",objectColor:0x8152a0
 }
 ];
 
-const characters = {
- aya:{name:"آية",role:"بطلة الحكاية",hair:"#241629",outfit:"#9864ad"},
- abd:{name:"عبد الواحد",role:"رفيق آية",hair:"#30252a",outfit:"#456d83"},
- amouna:{name:"أمونة",role:"أخت آية",hair:"#3b2430",outfit:"#a36b83"},
- rahmouna:{name:"رحمونة",role:"صديقة آية",hair:"#382a22",outfit:"#688b75"},
- nour:{name:"نورهان",role:"صديقة آية",hair:"#2a203b",outfit:"#8a79b8"}
-};
-const outfits=[
- {name:"الفستان البنفسجي",color:"#9864ad"},
- {name:"الإطلالة الوردية",color:"#c9789d"},
- {name:"الإطلالة الزرقاء",color:"#527fae"},
- {name:"الإطلالة السوداء",color:"#403b53"}
-];
+/* ---------------- حالة اللعبة ---------------- */
 
-let current=0;
+let stageIndex=0;
 let outfitIndex=0;
+let soundOn=true;
 let dialogueIndex=0;
-let answered=false;
+let dialogueOpen=false;
+let puzzleOpen=false;
+let completed=false;
+let keys={};
+let touchMove={};
+let player;
+let playerParts={};
+let npcGroups=[];
+let worldObjects=[];
+let nearest=null;
+let collected=[];
+let audioContext=null;
+let clock=new THREE.Clock();
 
-const $=id=>document.getElementById(id);
-
+const saved=()=>{
+ try{return JSON.parse(localStorage.getItem("ayoushtyyy3Dsave")||"null")}
+ catch(e){return null}
+};
 function save(){
- localStorage.setItem("ayoushtyyy_game",JSON.stringify({current,outfitIndex,finished:false}));
+ localStorage.setItem("ayoushtyyy3Dsave",JSON.stringify({
+  stageIndex,outfitIndex,collected,completed
+ }));
 }
-function load(){
- try{return JSON.parse(localStorage.getItem("ayoushtyyy_game")||"null")}catch(e){return null}
+function toast(message){
+ $("toast").textContent=message;
+ $("toast").style.display="block";
+ clearTimeout(toast.timer);
+ toast.timer=setTimeout(()=>$("toast").style.display="none",2600);
 }
-function showGame(){
- $("cover").classList.add("hidden");
- $("ending").classList.add("hidden");
- $("game").classList.remove("hidden");
- render();
+
+/* ---------------- إعداد Three.js ---------------- */
+
+let scene,camera,renderer;
+try{
+ scene=new THREE.Scene();
+ scene.background=new THREE.Color(0x171426);
+ scene.fog=new THREE.Fog(0x171426,14,34);
+
+ camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,100);
+ renderer=new THREE.WebGLRenderer({canvas:$("gameView"),antialias:true,alpha:false});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));
+ renderer.setSize(innerWidth,innerHeight);
+ renderer.shadowMap.enabled=true;
+ renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.outputColorSpace=THREE.SRGBColorSpace;
+
+ const hemi=new THREE.HemisphereLight(0xdccfff,0x282033,2.0);
+ scene.add(hemi);
+ const sun=new THREE.DirectionalLight(0xffe4c2,2.3);
+ sun.position.set(-5,10,6);
+ sun.castShadow=true;
+ sun.shadow.mapSize.set(1024,1024);
+ scene.add(sun);
+}catch(err){
+ $("loading").classList.add("hidden");
+ $("errorBox").classList.remove("hidden");
+ $("errorText").textContent="تعذر إنشاء مشهد 3D: "+err.message;
+ throw err;
 }
-function start(){
- current=0;dialogueIndex=0;answered=false;
- save();showGame();
+
+/* ---------------- أدوات إنشاء المجسمات ---------------- */
+
+function mat(color,rough=.75,metal=0){
+ return new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
 }
-function makeAvatar(id){
- const c=characters[id];
- const hair=c.hair;
- const outfit=id==="aya"?outfits[outfitIndex].color:c.outfit;
- return `<div class="person">
- <div class="avatar" style="--hair:${hair};--outfit:${outfit}">
- <div class="hair"></div>
- <div class="face"><i class="eye left"></i><i class="eye right"></i><i class="mouth"></i></div>
- <div class="body"></div>
- </div>
- <div class="personName">${c.name}</div>
- <div class="personRole">${c.role}</div>
- </div>`;
+function box(parent,x,y,z,w,h,d,color,opts={}){
+ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(color,opts.rough??.8,opts.metal??0));
+ m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;
+ parent.add(m);return m;
 }
-function renderCast(people){
- $("cast").innerHTML=people.map(makeAvatar).join("");
+function sphere(parent,x,y,z,r,color,scale=[1,1,1]){
+ const m=new THREE.Mesh(new THREE.SphereGeometry(r,18,14),mat(color));
+ m.position.set(x,y,z);m.scale.set(...scale);m.castShadow=true;
+ parent.add(m);return m;
 }
-function renderOutfits(){
- $("outfits").innerHTML=outfits.map((o,i)=>
- `<button class="outfit ${i===outfitIndex?"selected":""}" data-outfit="${i}">${o.name}</button>`
- ).join("");
- document.querySelectorAll("[data-outfit]").forEach(btn=>{
-  btn.onclick=()=>{
-   outfitIndex=Number(btn.dataset.outfit);
-   save();renderOutfits();renderCast(stages[current].people);
-  };
- });
+function cylinder(parent,x,y,z,rt,rb,h,color){
+ const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,16),mat(color));
+ m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;
 }
-function renderDialogue(stage){
- const line=stage.dialogue[dialogueIndex];
- $("speaker").textContent=line[0];
- $("speech").textContent=line[1];
+function group(parent,x=0,y=0,z=0){
+ const g=new THREE.Group();g.position.set(x,y,z);parent.add(g);return g;
 }
-function render(){
- const s=stages[current];
- dialogueIndex=0;answered=false;
- $("stageNumber").textContent="المرحلة "+(current+1);
- $("stageCount").textContent="من "+stages.length;
- $("progressBar").style.width=((current)/stages.length*100)+"%";
- $("scene").className="scene "+s.scene;
- $("sceneTitle").textContent=s.place+" — "+s.title;
- $("sceneDescription").textContent=s.desc;
- renderCast(s.people);
- renderDialogue(s);
+
+/* ---------------- تصميم الشخصيات ثلاثية الأبعاد ---------------- */
+
+function createCharacter(id,isPlayer=false){
+ const info=people[id];
+ const root=group(scene);
+ const model=group(root);
+ const skin=mat(info.skin);
+ const hairMat=mat(info.hair);
+ const shirtMat=mat(info.shirt);
+ const skirtMat=mat(info.skirt);
+
+ const torso=cylinder(model,0,1.02,0,.29,.34,.72,info.shirt);
+ const neck=cylinder(model,0,1.45,0,.09,.09,.17,info.skin);
+ const head=sphere(model,0,1.72,0,.32,info.skin,[.82,1.05,.83]);
+ const hair=sphere(model,0,1.91,-.045,.34,info.hair,[1.03,.72,1.0]);
+ sphere(model,-.28,1.67,-.02,.13,info.hair,[.6,1.5,.8]);
+ sphere(model,.28,1.67,-.02,.13,info.hair,[.6,1.5,.8]);
+
+ sphere(model,-.12,1.76,.265,.035,0x30212b,[1,.8,.7]);
+ sphere(model,.12,1.76,.265,.035,0x30212b,[1,.8,.7]);
+ sphere(model,0,1.64,.27,.035,0xb86e70,[1,.5,.5]);
+
+ const skirt=cylinder(model,.0,.61,0,.32,.43,.48,info.skirt);
+ const leftArm=group(model,-.34,1.29,0);
+ const rightArm=group(model,.34,1.29,0);
+ cylinder(leftArm,0,-.25,0,.09,.075,.55,info.skin);
+ cylinder(rightArm,0,-.25,0,.09,.075,.55,info.skin);
+ const leftSleeve=cylinder(leftArm,0,-.08,0,.105,.09,.22,info.shirt);
+ const rightSleeve=cylinder(rightArm,0,-.08,0,.105,.09,.22,info.shirt);
+
+ const leftLeg=group(model,-.14,.42,0);
+ const rightLeg=group(model,.14,.42,0);
+ cylinder(leftLeg,0,-.16,0,.105,.09,.42,0x332b3a);
+ cylinder(rightLeg,0,-.16,0,.105,.09,.42,0x332b3a);
+ sphere(leftLeg,0,-.38,.08,.13,0x342c3b,[1,.55,1.5]);
+ sphere(rightLeg,0,-.38,.08,.13,0x342c3b,[1,.55,1.5]);
+
+ // تفصيل بسيط للملابس
+ if(id==="aya"){
+  sphere(model,0,1.35,.30,.055,0xf2d39a,[1,1, .5]);
+ }
+ const parts={root,model,torso,head,hair,skirt,leftArm,rightArm,leftLeg,rightLeg,shirtMat,skirtMat};
+ root.userData.parts=parts;
+ root.userData.id=id;
+ root.userData.walk=0;
+ root.userData.isPlayer=isPlayer;
+ return root;
+}
+
+function applyOutfit(){
+ if(!player)return;
+ const o=outfits[outfitIndex];
+ const p=player.userData.parts;
+ p.torso.material.color.setHex(o.shirt);
+ p.skirt.material.color.setHex(o.skirt);
+ p.leftArm.children.forEach(c=>{if(c.material)c.material.color.setHex(o.shirt)});
+ p.rightArm.children.forEach(c=>{if(c.material)c.material.color.setHex(o.shirt)});
+}
+
+/* ---------------- إنشاء العالم ---------------- */
+
+function clearWorld(){
+ while(scene.children.length>0){
+  const obj=scene.children[0];
+  if(obj.isLight){scene.remove(obj);continue}
+  scene.remove(obj);
+ }
+ // إعادة الإضاءة بعد تنظيف المشهد
+ const hemi=new THREE.HemisphereLight(0xdccfff,0x282033,2);
+ scene.add(hemi);
+ const sun=new THREE.DirectionalLight(0xffe4c2,2.3);
+ sun.position.set(-5,10,6);sun.castShadow=true;scene.add(sun);
+ worldObjects=[];npcGroups=[];
+}
+function addFloor(color){
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(24,24),mat(color));
+ floor.rotation.x=-Math.PI/2;floor.position.y=-.04;floor.receiveShadow=true;scene.add(floor);
+ const grid=new THREE.GridHelper(24,24,0xffffff18,0xffffff10);
+ grid.position.y=.005;scene.add(grid);
+}
+function addRoom(theme){
+ const colors={
+  home:[0x30253c,0x5d4654,0x9b7559],
+  hall:[0x282b43,0x51455a,0x7b6658],
+  library:[0x352536,0x60443c,0x8c5b38],
+  basement:[0x202636,0x39404e,0x5c5148],
+  mirror:[0x292c4a,0x55506f,0x8b9fb7],
+  mansion:[0x35283f,0x62465b,0x98734f]
+ };
+ const c=colors[theme]||colors.home;
+ addFloor(c[0]);
+ box(scene,0,2.1,-8,24,4.2,.35,c[1]);
+ box(scene,-12,2.1,0,.35,4.2,16,c[1]);
+ box(scene,12,2.1,0,.35,4.2,16,c[1]);
+ box(scene,0,2.1,8,24,4.2,.35,c[1]);
+ // نوافذ وإضاءة
+ for(let i=-1;i<=1;i++){
+  const win=box(scene,i*5,2.4,-7.78,2.0,1.8,.08,theme==="mirror"?0x7898b6:0x8e6d7b);
+  win.material.emissive=new THREE.Color(theme==="mirror"?0x263e63:0x24192e);
+  win.material.emissiveIntensity=.8;
+ }
+ for(let i=-1;i<=1;i++){
+  cylinder(scene,i*4,3.9,0,.12,.12,.3,0xd8b477);
+  sphere(scene,i*4,3.65,0,.25,0xf4d69b,[1,.6,1]);
+ }
+}
+function addBookshelf(x,z){
+ const g=group(scene,x,0,z);
+ box(g,0,1.4,0,2.6,2.8,.35,0x583a30);
+ for(let y=.55;y<2.5;y+=.65){
+  box(g,0,y,0,.15,.07,.5,0xb48b5e);
+  for(let i=-1;i<=1;i++){
+   const b=box(g,i*.65,y+.25,.02,.35,.42,.25,[0x8a4b5a,0x405e7b,0x9c7541][Math.abs(i)],{});
+   b.rotation.z=(i*.08);
+  }
+ }
+}
+function addPillars(){
+ for(const x of [-8,-4,4,8]){
+  cylinder(scene,x,1.5,-5,.24,.3,3,0x8a7180);
+  cylinder(scene,x,3.05,-5,.38,.38,.18,0xd1b27d);
+ }
+}
+function addProp(type,x,z,color){
+ const g=group(scene,x,0,z);
+ if(type==="letter"||type==="scroll"){
+  box(g,0,.35,0,.9,.07,.65,0xe2d1a7);
+  box(g,0,.4,.02,.55,.015,.025,0x8a4c57);
+  box(g,0,.4,.12,.4,.015,.02,0x8a4c57);
+ }else if(type==="book"){
+  box(g,0,.35,0,1.2,.3,.9,color);
+  box(g,0,.52,0,1.12,.04,.85,0xe6d7b5);
+  box(g,-.03,.55,.02,.025,.025,.78,0x8c5b38);
+ }else if(type==="picture"){
+  box(g,0,1.3,0,1.2,1.3,.15,0x9b774b);
+  box(g,0,1.3,.09,1.0,1.1,.03,0x52637a);
+  sphere(g,0,1.35,.14,.25,0xd7bb8b);
+ }else if(type==="board"){
+  box(g,0,1.5,0,2.6,1.8,.15,0x493b35);
+  for(let i=0;i<4;i++){
+   box(g,-.75+i*.5,1.5,.1,.35,.35,.04,[0xd8c18f,0x98647c,0x6d91a5,0xb88c58][i]);
+  }
+  cylinder(g,0,.45,.2,.07,.07,.8,0x7a6555);
+ }else if(type==="mirror"){
+  cylinder(g,0,1.2,0,.08,.08,2.5,0xb99565);
+  const m=new THREE.Mesh(new THREE.CircleGeometry(.8,32),new THREE.MeshStandardMaterial({color:0x8eb9d6,metalness:.85,roughness:.12,emissive:0x1c314b,emissiveIntensity:.5,side:THREE.DoubleSide}));
+  m.position.set(0,1.5,.08);g.add(m);
+  cylinder(g,0,.15,0,.9,.9,.25,0x72543d);
+ }else if(type==="chest"){
+  box(g,0,.45,0,1.3,.75,.9,0x805432);
+  box(g,0,.85,0,1.35,.15,.95,0xb58a4c);
+  box(g,0,.5,.48,.15,.25,.06,0xe0c27c);
+ }else if(type==="lamps"){
+  for(let i=0;i<7;i++){
+   const x=(i-3)*.5;
+   cylinder(g,x,.65,0,.08,.1,.9,0x756b68);
+   sphere(g,x,1.2,0,.16,0xf2c76f);
+  }
+ }else if(type==="door"){
+  box(g,0,1.5,0,2.4,3,.25,0x593b50);
+  box(g,0,1.5,.15,2.0,2.7,.08,0x39283e);
+  sphere(g,.75,1.4,.25,.09,0xe8c47c);
+ }else{
+  box(g,0,.45,0,1,.8,.7,color);
+ }
+ const halo=new THREE.Mesh(new THREE.TorusGeometry(.72,.035,8,40),new THREE.MeshBasicMaterial({color:0xf2d39a}));
+ halo.rotation.x=Math.PI/2;halo.position.y=.04;g.add(halo);
+ g.userData={kind:"prop",name:stages[stageIndex].object,interacted:false};
+ worldObjects.push(g);
+ return g;
+}
+function createNPC(id,index){
+ const npc=createCharacter(id,false);
+ const positions=[
+  [-2,0,-1.8],[2,0,-2.2],[-3.2,0,1.5],[3.2,0,1.2]
+ ];
+ const pos=positions[index%positions.length];
+ npc.position.set(pos[0],0,pos[2]);
+ npc.userData.kind="npc";
+ npc.userData.name=people[id].name;
+ npc.userData.id=id;
+ npc.userData.interacted=false;
+ npcGroups.push(npc);
+ worldObjects.push(npc);
+ return npc;
+}
+function buildStage(){
+ clearWorld();
+ const s=stages[stageIndex];
+ const theme=s.theme;
+ const bg={
+  home:0x30243b,hall:0x24253c,library:0x302332,
+  basement:0x1e2534,mirror:0x252b48,mansion:0x33243b
+ }[theme];
+ scene.background=new THREE.Color(bg);
+ scene.fog=new THREE.Fog(bg,13,31);
+ addRoom(theme);
+ if(theme==="library"){
+  addBookshelf(-8,-5);addBookshelf(8,-5);addBookshelf(-8,3);addBookshelf(8,3);
+ }else if(theme==="mansion"||theme==="mirror"){
+  addPillars();
+ }else if(theme==="basement"){
+  for(let x=-8;x<=8;x+=4){
+   box(scene,x,1.4,-6,1.6,2.8,.3,0x363b4b);
+  }
+ }else if(theme==="hall"){
+  for(let x=-7;x<=7;x+=3.5){
+   box(scene,x,2,-7,1.4,1.7,.15,0x9b805f);
+   box(scene,x,2,-6.88,1.1,1.4,.05,0x53647a);
+  }
+ }else{
+  box(scene,-7,1.1,-4,2.2,2.2,.9,0x694e55);
+  box(scene,-7,2.25,-4,2.4,.15,1.0,0x9a795f);
+ }
+ // السجادة
+ box(scene,0,.015,0,4.5,.025,5,theme==="mirror"?0x4d4b79:0x59405d);
+ // أثاث خاص بالمشهد
+ if(theme==="home"){
+  box(scene,-4,.6,-3,2,.9,1.2,0x76513e);
+  box(scene,-4,1.1,-3,2.1,.15,1.3,0xb58c62);
+ }
+ // الشخصية الرئيسية
+ player=createCharacter("aya",true);
+ player.position.set(0,0,3.2);
+ applyOutfit();
+ // الشخصيات الأخرى
+ s.people.forEach((id,i)=>createNPC(id,i));
+ // العنصر الأساسي
+ const props={
+  letter:[0,0,-2],picture:[0,0,-3],book:[0,0,-2.4],
+  board:[0,0,-3],mirror:[0,0,-3],chest:[0,0,-3],
+  lamps:[0,0,-3],scroll:[0,0,-3],door:[0,0,-3]
+ };
+ const pos=props[s.objectType]||[0,0,-3];
+ addProp(s.objectType,pos[0],pos[2],s.objectColor);
+ camera.position.set(0,5.5,8.5);
+ camera.lookAt(0,1,0);
+}
+
+/* ---------------- الحوار والألغاز ---------------- */
+
+function showDialogue(){
+ const s=stages[stageIndex];
+ dialogueOpen=true;
+ puzzleOpen=false;
+ dialogueIndex=0;
+ $("dialogueBox").style.display="block";
  $("choices").innerHTML="";
- $("feedback").textContent="";
- $("clue").textContent="📜 دفتر الأدلة: "+s.clue;
- $("choices").innerHTML=`<button class="secondary" id="nextDialogue">متابعة الحوار ←</button>`;
- $("nextDialogue").onclick=nextDialogue;
- renderOutfits();
+ $("dialogueNext").classList.remove("hidden");
+ $("speaker").textContent=s.lines[0][0];
+ $("dialogueText").textContent=s.lines[0][1];
 }
 function nextDialogue(){
- const s=stages[current];
+ const s=stages[stageIndex];
  dialogueIndex++;
- if(dialogueIndex<s.dialogue.length){
-  renderDialogue(s);
+ if(dialogueIndex<s.lines.length){
+  $("speaker").textContent=s.lines[dialogueIndex][0];
+  $("dialogueText").textContent=s.lines[dialogueIndex][1];
  }else{
+  dialogueOpen=false;
+  puzzleOpen=true;
+  $("speaker").textContent="🧩 لغز المرحلة";
+  $("dialogueText").textContent=s.question;
+  $("dialogueNext").classList.add("hidden");
   $("choices").innerHTML="";
-  const q=document.createElement("p");
-  q.style.gridColumn="1/-1";
-  q.style.color="var(--gold)";
-  q.style.fontWeight="900";
-  q.textContent="🧩 "+s.question;
-  $("choices").appendChild(q);
   s.choices.forEach((choice,i)=>{
    const b=document.createElement("button");
-   b.className="choice";
    b.textContent=choice;
-   b.onclick=()=>choose(i);
+   b.onclick=()=>answerPuzzle(i);
    $("choices").appendChild(b);
   });
  }
 }
-function choose(index){
- if(answered)return;
- const s=stages[current];
+function answerPuzzle(index){
+ const s=stages[stageIndex];
  if(index===s.answer){
-  answered=true;
-  $("feedback").textContent="✓ "+s.success;
+  puzzleOpen=false;
   $("choices").innerHTML="";
+  $("dialogueText").textContent="✓ "+s.clue;
+  $("speaker").textContent="تم حل اللغز!";
+  $("dialogueNext").classList.remove("hidden");
+  $("dialogueNext").textContent=stageIndex===stages.length-1?"إنهاء المغامرة":"المرحلة التالية ←";
+  $("dialogueNext").onclick=()=>{
+   $("dialogueBox").style.display="none";
+   if(stageIndex===stages.length-1){
+    completed=true;save();
+    $("hud").classList.add("hidden");
+    $("ending").classList.remove("hidden");
+   }else{
+    stageIndex++;
+    save();buildStage();updateHUD();
+    toast("وصلتم إلى: "+stages[stageIndex].title);
+   }
+  };
+  save();
+ }else{
+  toast("ليست الإجابة الصحيحة. تذكري الأدلة والحوار.");
+ }
+}
+function interact(){
+ if(dialogueOpen){
+  nextDialogue();return;
+ }
+ if(puzzleOpen)return;
+ if(!nearest){
+  toast("اقتربي من شخصية أو شيء مضيء للتفاعل معه.");
+  return;
+ }
+ const target=nearest;
+ if(target.userData.kind==="npc"){
+  if(target.userData.interacted){
+   toast("لقد تحدثتِ مع "+target.userData.name+" بالفعل.");
+   return;
+  }
+  target.userData.interacted=true;
+  showDialogue();
+ }else{
+  if(!target.userData.interacted){
+   target.userData.interacted=true;
+   toast("وجدتِ: "+target.userData.name+" • "+stages[stageIndex].clue);
+   if(!collected.includes(stageIndex)){
+    collected.push(stageIndex);save();
+   }
+   updateHUD();
+  }else{
+   showDialogue();
+  }
+ }
+}
+function updateHUD(){
+ const s=stages[stageIndex];
+ $("chapter").textContent=`المرحلة ${stageIndex+1} من ${stages.length} • ${s.title}`;
+ $("objective").textContent=s.objective;
+ $("progressFill").style.width=((stageIndex)/stages.length*100)+"%";
+ $("journalContent").innerHTML=
+  `<p><b>المكان:</b> ${s.place}</p>
+   <p><b>المهمة:</b> ${s.objective}</p>
+   <p><b>الأدلة المكتشفة:</b> ${collected.length} / ${stages.length}</p>
+   <hr style="border-color:#ffffff22">
+   ${collected.map(i=>`<p>✓ المرحلة ${i+1}: ${stages[i].clue}</p>`).join("")}
+   ${collected.length===0?"<p>لم تجمعي أي دليل بعد. ابدئي بالاستكشاف!</p>":""}`;
+}
+function openWardrobe(){
+ $("wardrobe").classList.remove("hidden");
+ $("outfitList").innerHTML="";
+ outfits.forEach((o,i)=>{
   const b=document.createElement("button");
-  b.textContent=current===stages.length-1?"اكتملت المغامرة ✨":"المرحلة التالية ←";
-  b.style.gridColumn="1/-1";
-  b.onclick=nextStage;
-  $("choices").appendChild(b);
- }else{
-  $("feedback").textContent="ليس هذا هو الحل. تذكّر الحوار والأدلة، وحاول مرة أخرى.";
- }
+  b.textContent=o.name+(i===outfitIndex?" ✓":"");
+  if(i===outfitIndex)b.classList.add("active");
+  b.onclick=()=>{
+   outfitIndex=i;applyOutfit();save();
+   document.querySelectorAll("#outfitList button").forEach((btn,j)=>{
+    btn.classList.toggle("active",j===i);
+    btn.textContent=outfits[j].name+(j===i?" ✓":"");
+   });
+   toast("تم تغيير ملابس آية.");
+  };
+  $("outfitList").appendChild(b);
+ });
 }
-function nextStage(){
- if(current<stages.length-1){
-  current++;save();render();
- }else{
-  localStorage.setItem("ayoushtyyy_game",JSON.stringify({current:0,outfitIndex,finished:true}));
-  $("game").classList.add("hidden");
-  $("ending").classList.remove("hidden");
- }
-}
-function restart(){
- if(confirm("هل تريد إعادة المغامرة من المرحلة الأولى؟")){
-  localStorage.removeItem("ayoushtyyy_game");
-  start();
- }
-}
-$("startBtn").onclick=start;
-$("continueBtn").onclick=()=>{
- const data=load();
- if(data&&!data.finished){
-  current=Math.min(data.current,stages.length-1);
-  outfitIndex=data.outfitIndex||0;
-  showGame();
- }else start();
-};
-$("restartBtn").onclick=restart;
-$("playAgain").onclick=start;
 
-const saved=load();
-if(saved){
- outfitIndex=saved.outfitIndex||0;
- if(!saved.finished){
-  $("continueBtn").classList.remove("hidden");
+/* ---------------- الحركة والتحكم ---------------- */
+
+function setMove(name,on){touchMove[name]=on}
+document.querySelectorAll("[data-move]").forEach(btn=>{
+ const name=btn.dataset.move;
+ btn.addEventListener("pointerdown",e=>{e.preventDefault();setMove(name,true)});
+ btn.addEventListener("pointerup",()=>setMove(name,false));
+ btn.addEventListener("pointerleave",()=>setMove(name,false));
+ btn.addEventListener("pointercancel",()=>setMove(name,false));
+});
+window.addEventListener("keydown",e=>{
+ const k=e.key.toLowerCase();
+ keys[k]=true;
+ if(["arrowup","arrowdown","arrowleft","arrowright"," "].includes(k))e.preventDefault();
+ if(k==="e")interact();
+ if(k==="f"&&dialogueOpen)nextDialogue();
+});
+window.addEventListener("keyup",e=>keys[e.key.toLowerCase()]=false);
+
+function movePlayer(dt){
+ if(!player||dialogueOpen||puzzleOpen)return;
+ let x=0,z=0;
+ if(keys.w||keys.arrowup||touchMove.forward)z-=1;
+ if(keys.s||keys.arrowdown||touchMove.back)z+=1;
+ if(keys.a||keys.arrowleft||touchMove.left)x-=1;
+ if(keys.d||keys.arrowright||touchMove.right)x+=1;
+ const moving=x!==0||z!==0;
+ if(moving){
+  const len=Math.hypot(x,z);x/=len;z/=len;
+  player.position.x+=x*3.2*dt;
+  player.position.z+=z*3.2*dt;
+  player.position.x=THREE.MathUtils.clamp(player.position.x,-9.8,9.8);
+  player.position.z=THREE.MathUtils.clamp(player.position.z,-6.8,6.8);
+  player.rotation.y=Math.atan2(x,z);
+  player.userData.walk+=dt*9;
+  const p=player.userData.parts;
+  const swing=Math.sin(player.userData.walk)*.65;
+  p.leftLeg.rotation.x=swing;
+  p.rightLeg.rotation.x=-swing;
+  p.leftArm.rotation.x=-swing*.7;
+  p.rightArm.rotation.x=swing*.7;
  }else{
-  $("continueBtn").textContent="ابدأ من جديد";
+  const p=player.userData.parts;
+  p.leftLeg.rotation.x=THREE.MathUtils.damp(p.leftLeg.rotation.x,0,8,dt);
+  p.rightLeg.rotation.x=THREE.MathUtils.damp(p.rightLeg.rotation.x,0,8,dt);
+  p.leftArm.rotation.x=THREE.MathUtils.damp(p.leftArm.rotation.x,0,8,dt);
+  p.rightArm.rotation.x=THREE.MathUtils.damp(p.rightArm.rotation.x,0,8,dt);
  }
-}else{
- $("continueBtn").classList.add("hidden");
+ // كاميرا تتبع آية
+ const desired=new THREE.Vector3(player.position.x,5.2,player.position.z+7.2);
+ camera.position.lerp(desired,1-Math.pow(.001,dt));
+ camera.lookAt(player.position.x,1.1,player.position.z-.7);
 }
+function findNearest(){
+ if(!player)return;
+ let best=null,dist=3.1;
+ for(const obj of worldObjects){
+  const d=player.position.distanceTo(obj.position);
+  if(d<dist){dist=d;best=obj}
+ }
+ nearest=best;
+ $("hint").textContent=best?
+  "قريب من: "+best.userData.name+" • اضغطي E للتفاعل":
+  "استكشفي المكان: تحركي بـ WASD أو الأسهم، واقتربي من الأشياء";
+}
+function animateCharacters(dt){
+ for(const npc of npcGroups){
+  npc.userData.walk+=dt;
+  npc.position.y=.025+Math.sin(npc.userData.walk*1.5)*.025;
+  npc.rotation.y+=Math.sin(npc.userData.walk*.6)*.0008;
+  const p=npc.userData.parts;
+  p.leftArm.rotation.x=Math.sin(npc.userData.walk*1.5)*.12;
+  p.rightArm.rotation.x=-Math.sin(npc.userData.walk*1.5)*.12;
+ }
+}
+function animateProps(){
+ for(const obj of worldObjects){
+  if(obj.userData.kind==="prop"){
+   obj.rotation.y+=.0015;
+  }
+ }
+}
+function loop(){
+ requestAnimationFrame(loop);
+ const dt=Math.min(clock.getDelta(),.04);
+ movePlayer(dt);
+ findNearest();
+ animateCharacters(dt);
+ animateProps();
+ renderer.render(scene,camera);
+}
+window.addEventListener("resize",()=>{
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));
+});
+
+/* ---------------- الصوت ---------------- */
+
+function beep(freq=520,duration=.12){
+ if(!soundOn)return;
+ try{
+  audioContext=audioContext||new (window.AudioContext||window.webkitAudioContext)();
+  const osc=audioContext.createOscillator();
+  const gain=audioContext.createGain();
+  osc.frequency.value=freq;osc.type="sine";
+  gain.gain.setValueAtTime(.07,audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);
+  osc.connect(gain);gain.connect(audioContext.destination);
+  osc.start();osc.stop(audioContext.currentTime+duration);
+ }catch(e){}
+}
+
+/* ---------------- الأزرار والحفظ ---------------- */
+
+$("talkBtn").onclick=()=>{interact();beep()};
+$("nextBtn").onclick=nextDialogue;
+$("dialogueNext").onclick=nextDialogue;
+$("wardrobeBtn").onclick=openWardrobe;
+$("closeWardrobe").onclick=()=>$("wardrobe").classList.add("hidden");
+$("journalBtn").onclick=()=>{
+ updateHUD();$("journal").classList.remove("hidden");
+};
+$("closeJournal").onclick=()=>$("journal").classList.add("hidden");
+$("soundBtn").onclick=()=>{
+ soundOn=!soundOn;
+ $("soundBtn").textContent=soundOn?"♫ الصوت":"🔇 صامت";
+};
+$("newGame").onclick=()=>{
+ if(confirm("بدء مغامرة جديدة؟ سيُستبدل التقدم المحفوظ.")){
+  stageIndex=0;outfitIndex=0;collected=[];completed=false;
+  localStorage.removeItem("ayoushtyyy3Dsave");
+  $("cover").classList.add("hidden");
+  $("hud").classList.remove("hidden");
+  buildStage();updateHUD();save();beep(620);
+ }
+};
+$("continueGame").onclick=()=>{
+ const data=saved();
+ if(data){
+  stageIndex=Math.min(data.stageIndex||0,stages.length-1);
+  outfitIndex=data.outfitIndex||0;
+  collected=data.collected||[];
+  completed=!!data.completed;
+ }
+ if(completed){
+  $("cover").classList.add("hidden");
+  $("ending").classList.remove("hidden");
+  return;
+ }
+ $("cover").classList.add("hidden");
+ $("hud").classList.remove("hidden");
+ buildStage();updateHUD();
+};
+$("again").onclick=()=>{
+ stageIndex=0;outfitIndex=0;collected=[];completed=false;
+ localStorage.removeItem("ayoushtyyy3Dsave");
+ $("ending").classList.add("hidden");
+ $("hud").classList.remove("hidden");
+ buildStage();updateHUD();
+};
+
+const oldSave=saved();
+if(oldSave){
+ $("continueGame").classList.remove("hidden");
+}else{
+ $("continueGame").classList.add("hidden");
+}
+
+/* ---------------- بدء المحرك ---------------- */
+
+buildStage();
+updateHUD();
+$("loading").classList.add("hidden");
+loop();
+
 </script>
 </body>
 </html>
