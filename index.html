@@ -375,6 +375,9 @@ let worldObjects=[];
 let nearest=null;
 let collected=[];
 let audioContext=null;
+let ambientGain=null;
+let ambientNodes=[];
+let footstepClock=0;
 let clock=new THREE.Clock();
 
 const saved=()=>{
@@ -407,14 +410,22 @@ try{
  renderer.setSize(innerWidth,innerHeight);
  renderer.shadowMap.enabled=true;
  renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.shadowMap.autoUpdate=true;
  renderer.outputColorSpace=THREE.SRGBColorSpace;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;
+ renderer.toneMappingExposure=1.12;
 
- const hemi=new THREE.HemisphereLight(0xdccfff,0x282033,2.0);
+ const hemi=new THREE.HemisphereLight(0xc9d9ff,0x292033,1.65);
  scene.add(hemi);
- const sun=new THREE.DirectionalLight(0xffe4c2,2.3);
- sun.position.set(-5,10,6);
+ const sun=new THREE.DirectionalLight(0xffdfb0,3.1);
+ sun.position.set(-7,12,8);
  sun.castShadow=true;
- sun.shadow.mapSize.set(1024,1024);
+ sun.shadow.mapSize.set(2048,2048);
+ sun.shadow.camera.left=-14;
+ sun.shadow.camera.right=14;
+ sun.shadow.camera.top=14;
+ sun.shadow.camera.bottom=-14;
+ sun.shadow.bias=-0.00025;
  scene.add(sun);
 }catch(err){
  $("loading").classList.add("hidden");
@@ -468,7 +479,16 @@ function createCharacter(id,isPlayer=false){
  sphere(model,.12,1.76,.265,.035,0x30212b,[1,.8,.7]);
  sphere(model,0,1.64,.27,.035,0xb86e70,[1,.5,.5]);
 
+ // تفاصيل إضافية للوجه والشعر والملابس
+ sphere(model,-.34,1.76,.02,.12,info.hair,[.75,1.5,1.1]);
+ sphere(model,.34,1.76,.02,.12,info.hair,[.75,1.5,1.1]);
+ sphere(model,0,1.78,.29,.045,info.skin,[.7,1.1,.7]);
+ box(model,-.12,1.84,.285,.09,.025,.025,info.hair);
+ box(model,.12,1.84,.285,.09,.025,.025,info.hair);
  const skirt=cylinder(model,.0,.61,0,.32,.43,.48,info.skirt);
+ const belt=cylinder(model,0,.88,0,.32,.32,.09,0xd2b17b);
+ const shoeL=sphere(model,-.14,.055,.09,.14,0x211d2b,[1,.48,1.55]);
+ const shoeR=sphere(model,.14,.055,.09,.14,0x211d2b,[1,.48,1.55]);
  const leftArm=group(model,-.34,1.29,0);
  const rightArm=group(model,.34,1.29,0);
  cylinder(leftArm,0,-.25,0,.09,.075,.55,info.skin);
@@ -487,7 +507,7 @@ function createCharacter(id,isPlayer=false){
  if(id==="aya"){
   sphere(model,0,1.35,.30,.055,0xf2d39a,[1,1, .5]);
  }
- const parts={root,model,torso,head,hair,skirt,leftArm,rightArm,leftLeg,rightLeg,shirtMat,skirtMat};
+ const parts={root,model,torso,head,hair,skirt,leftArm,rightArm,leftLeg,rightLeg,shirtMat,skirtMat,belt,shoeL,shoeR};
  root.userData.parts=parts;
  root.userData.id=id;
  root.userData.walk=0;
@@ -521,8 +541,10 @@ function clearWorld(){
  worldObjects=[];npcGroups=[];
 }
 function addFloor(color){
- const floor=new THREE.Mesh(new THREE.PlaneGeometry(24,24),mat(color));
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(24,24),new THREE.MeshStandardMaterial({color,roughness:.92,metalness:.02}));
  floor.rotation.x=-Math.PI/2;floor.position.y=-.04;floor.receiveShadow=true;scene.add(floor);
+ const inlay=new THREE.Mesh(new THREE.PlaneGeometry(9,10),new THREE.MeshStandardMaterial({color:0x78617c,roughness:1}));
+ inlay.rotation.x=-Math.PI/2;inlay.position.set(0,-.025,0);inlay.receiveShadow=true;scene.add(inlay);
  const grid=new THREE.GridHelper(24,24,0xffffff18,0xffffff10);
  grid.position.y=.005;scene.add(grid);
 }
@@ -549,7 +571,21 @@ function addRoom(theme){
  }
  for(let i=-1;i<=1;i++){
   cylinder(scene,i*4,3.9,0,.12,.12,.3,0xd8b477);
-  sphere(scene,i*4,3.65,0,.25,0xf4d69b,[1,.6,1]);
+  const glow=sphere(scene,i*4,3.65,0,.25,0xf4d69b,[1,.6,1]);
+  glow.material.emissive=new THREE.Color(0xffc56d);
+  glow.material.emissiveIntensity=1.35;
+  const lamp=new THREE.PointLight(0xffc982,24,9,2);
+  lamp.position.set(i*4,3.45,0);
+  scene.add(lamp);
+ }
+ // زخارف معمارية وإضاءة جانبية
+ for(const x of [-10,10]){
+  box(scene,x,1.2,0,.16,2.4,13,0x9a806e);
+  for(const z of [-5,5]){
+   const s=sphere(scene,x*.96,2.9,z,.22,0xe2c18c,[1,.7,1]);
+   s.material.emissive=new THREE.Color(0x6b3c2d);
+   s.material.emissiveIntensity=.35;
+  }
  }
 }
 function addBookshelf(x,z){
@@ -766,6 +802,7 @@ function interact(){
   if(!target.userData.interacted){
    target.userData.interacted=true;
    toast("وجدتِ: "+target.userData.name+" • "+stages[stageIndex].clue);
+   soundEffect("clue");
    if(!collected.includes(stageIndex)){
     collected.push(stageIndex);save();
    }
@@ -835,6 +872,11 @@ function movePlayer(dt){
  if(keys.d||keys.arrowright||touchMove.right)x+=1;
  const moving=x!==0||z!==0;
  if(moving){
+  footstepClock-=dt;
+  if(footstepClock<=0){
+   soundEffect("step");
+   footstepClock=.38;
+  }
   const len=Math.hypot(x,z);x/=len;z/=len;
   player.position.x+=x*3.2*dt;
   player.position.z+=z*3.2*dt;
@@ -875,11 +917,14 @@ function findNearest(){
 function animateCharacters(dt){
  for(const npc of npcGroups){
   npc.userData.walk+=dt;
-  npc.position.y=.025+Math.sin(npc.userData.walk*1.5)*.025;
-  npc.rotation.y+=Math.sin(npc.userData.walk*.6)*.0008;
+  const t=npc.userData.walk;
+  npc.position.y=.018+Math.sin(t*1.8)*.018;
+  npc.rotation.y=Math.sin(t*.42)*.055;
   const p=npc.userData.parts;
-  p.leftArm.rotation.x=Math.sin(npc.userData.walk*1.5)*.12;
-  p.rightArm.rotation.x=-Math.sin(npc.userData.walk*1.5)*.12;
+  p.leftArm.rotation.x=Math.sin(t*1.4)*.09;
+  p.rightArm.rotation.x=-Math.sin(t*1.4)*.09;
+  p.head.rotation.y=Math.sin(t*.7)*.035;
+  p.model.rotation.z=Math.sin(t*1.1)*.012;
  }
 }
 function animateProps(){
@@ -907,23 +952,67 @@ window.addEventListener("resize",()=>{
 
 /* ---------------- الصوت ---------------- */
 
-function beep(freq=520,duration=.12){
+function ensureAudio(){
  if(!soundOn)return;
  try{
   audioContext=audioContext||new (window.AudioContext||window.webkitAudioContext)();
+  if(audioContext.state==="suspended")audioContext.resume();
+  if(!ambientGain){
+   ambientGain=audioContext.createGain();
+   ambientGain.gain.value=.045;
+   ambientGain.connect(audioContext.destination);
+   [110,164.81,220].forEach((hz,i)=>{
+    const o=audioContext.createOscillator();
+    const g=audioContext.createGain();
+    const filter=audioContext.createBiquadFilter();
+    o.type=i===1?"triangle":"sine";
+    o.frequency.value=hz;
+    filter.type="lowpass";
+    filter.frequency.value=420;
+    g.gain.value=i===0?.34:.18;
+    o.connect(filter);
+    filter.connect(g);
+    g.connect(ambientGain);
+    o.start();
+    ambientNodes.push(o);
+   });
+  }else{
+   ambientGain.gain.setTargetAtTime(.045,audioContext.currentTime,.2);
+  }
+ }catch(e){console.warn("Audio unavailable",e)}
+}
+function beep(freq=520,duration=.16,type="sine"){
+ if(!soundOn)return;
+ try{
+  ensureAudio();
   const osc=audioContext.createOscillator();
   const gain=audioContext.createGain();
-  osc.frequency.value=freq;osc.type="sine";
-  gain.gain.setValueAtTime(.07,audioContext.currentTime);
-  gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);
-  osc.connect(gain);gain.connect(audioContext.destination);
-  osc.start();osc.stop(audioContext.currentTime+duration);
+  osc.frequency.setValueAtTime(freq,audioContext.currentTime);
+  osc.type=type;
+  gain.gain.setValueAtTime(.0001,audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.055,audioContext.currentTime+.025);
+  gain.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+duration);
+  osc.connect(gain);
+  gain.connect(audioContext.destination);
+  osc.start();
+  osc.stop(audioContext.currentTime+duration+.03);
  }catch(e){}
+}
+function soundEffect(kind){
+ const sounds={
+  step:[105,.055,"triangle"],
+  open:[360,.24,"sine"],
+  clue:[740,.3,"sine"],
+  wrong:[170,.22,"sawtooth"],
+  success:[660,.42,"triangle"]
+ };
+ const s=sounds[kind]||sounds.clue;
+ beep(s[0],s[1],s[2]);
 }
 
 /* ---------------- الأزرار والحفظ ---------------- */
 
-$("talkBtn").onclick=()=>{interact();beep()};
+$("talkBtn").onclick=()=>{ensureAudio();interact();soundEffect("clue")};
 $("nextBtn").onclick=nextDialogue;
 $("dialogueNext").onclick=nextDialogue;
 $("wardrobeBtn").onclick=openWardrobe;
@@ -934,7 +1023,13 @@ $("journalBtn").onclick=()=>{
 $("closeJournal").onclick=()=>$("journal").classList.add("hidden");
 $("soundBtn").onclick=()=>{
  soundOn=!soundOn;
- $("soundBtn").textContent=soundOn?"♫ الصوت":"🔇 صامت";
+ $("soundBtn").textContent=soundOn?"♫ الصوت: يعمل":"🔇 الصوت: متوقف";
+ if(soundOn){
+  ensureAudio();
+  soundEffect("success");
+ }else if(ambientGain){
+  ambientGain.gain.setTargetAtTime(0,audioContext.currentTime,.08);
+ }
 };
 $("newGame").onclick=()=>{
  if(confirm("بدء مغامرة جديدة؟ سيُستبدل التقدم المحفوظ.")){
@@ -942,10 +1037,11 @@ $("newGame").onclick=()=>{
   localStorage.removeItem("ayoushtyyy3Dsave");
   $("cover").classList.add("hidden");
   $("hud").classList.remove("hidden");
-  buildStage();updateHUD();save();beep(620);
+  buildStage();updateHUD();save();ensureAudio();soundEffect("success");
  }
 };
 $("continueGame").onclick=()=>{
+ ensureAudio();
  const data=saved();
  if(data){
   stageIndex=Math.min(data.stageIndex||0,stages.length-1);
