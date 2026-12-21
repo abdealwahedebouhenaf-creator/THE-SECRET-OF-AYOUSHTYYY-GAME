@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سر آيوشتي | THE SECRET OF AYOUSHTYYY</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;color:#f5eaff;
+ font-family:Tahoma,Arial,sans-serif;
+ background:radial-gradient(circle at top,#30204b,#100d1b 65%);
+}
+header{text-align:center;padding:35px 15px 20px}
+h1{color:#e9c77b;font-size:clamp(27px,5vw,43px);margin:10px}
+header p{color:#c6b5d8}
+.container{max-width:850px;margin:auto;padding:15px}
+.panel{
+ background:#1b1628;border:1px solid #604b78;
+ border-radius:18px;padding:22px;margin:15px 0;
+ box-shadow:0 8px 30px #0005;
+}
+.eyebrow{color:#d6b66f;font-size:13px}
+h2{color:#e8c77d}
+.story{font-size:17px;line-height:2.1;white-space:pre-line}
+button{
+ border:1px solid #b99a61;border-radius:12px;
+ background:#39284c;color:white;padding:13px 18px;
+ font-size:15px;cursor:pointer;margin:6px;
+}
+button:hover{background:#60436f}
+button:disabled{opacity:.4;cursor:not-allowed}
+.choices{display:grid;gap:10px;margin-top:18px}
+.choices button{text-align:right}
+.progress{height:9px;background:#30263e;border-radius:20px;overflow:hidden}
+#bar{height:100%;width:0;background:#d6b66f;transition:.3s}
+.small{font-size:13px;color:#b8a9c8}
+#feedback{color:#e8c77d;min-height:30px;line-height:1.8}
+footer{text-align:center;color:#897c9b;padding:30px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">A MYSTERIOUS ADVENTURE</div>
+ <h1>🔮 سر آيوشتي</h1>
+ <p>حكاية آية... وأسرار لم يكن ينبغي أن تُكتشف</p>
+</header>
+
+<main class="container">
+ <section class="panel">
+  <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+   <span id="chapterLabel">المقدمة</span>
+   <span id="count">0 / 10</span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+ </section>
+
+ <section class="panel" id="game">
+  <div class="eyebrow" id="chapterNumber">البداية</div>
+  <h2 id="title">رسالة عند منتصف الليل</h2>
+  <div class="story" id="story"></div>
+  <div class="choices" id="choices"></div>
+  <p id="feedback"></p>
+ </section>
+
+ <section class="panel hidden" id="ending">
+  <h2>✨ انتهت الرحلة... أم بدأت؟</h2>
+  <p class="story">لقد وصلت آية إلى الحقيقة، لكن آخر صفحة من الكتاب كانت تحمل جملة واحدة:
+
+"بعض الأسرار لا تنتهي عندما نكتشفها... بل تبدأ عندها."
+
+وهكذا أُغلق الكتاب، بينما ظهر على غلافه اسم جديد...</p>
+  <h2 style="text-align:center">AYA</h2>
+  <button onclick="restart()">إعادة الرحلة من البداية</button>
+ </section>
+
+ <section class="panel">
+  <p class="small">رحلة مخصصة لآية ❤️ — كل اختيار يقود إلى سر جديد.</p>
+  <button onclick="resetProgress()">إعادة ضبط التقدم</button>
+ </section>
+</main>
+<footer>THE SECRET OF AYOUSHTYYY · 2026</footer>
+
+<script>
+const chapters = [
+{
+ title:"رسالة عند منتصف الليل",
+ story:"في ليلة هادئة، وجدت آية رسالة قديمة أمام باب غرفتها. لم يكن عليها اسم المرسل، فقط جملة مكتوبة بخط غريب:\n\n«إذا أردتِ معرفة الحقيقة، ابحثي عن الباب الذي لا يراه أحد».\n\nوبجانب الرسالة مفتاح صغير يحمل الرقم 21.",
+ question:"ما أول شيء ستفعله آية؟",
+ choices:["تفحص المفتاح جيدًا","تبحث عن الباب المجهول","تحتفظ بالرسالة وتنتظر"],
+ answer:1, success:"اختارت آية البحث عن الباب. كان ذلك أول خيط في الحكاية."
+},
+{
+ title:"الممر الصامت",
+ story:"قادها المفتاح إلى ممر قديم في منزل مهجور. على الجدار ثلاث صور، وفي نهاية الممر باب لا يظهر مقبضه إلا عندما ينعكس الضوء عليه.\n\nسمعت آية صوتًا خافتًا يقول: «لا تنظري إلى الباب... انظري إلى ما حوله».",
+ question:"أين تبحث عن العلامة؟",
+ choices:["على الصور","على الأرض","في انعكاس الضوء"],
+ answer:2, success:"ظهر المقبض داخل الانعكاس، وانفتح الباب ببطء."
+},
+{
+ title:"الكتاب الذي يتنفس",
+ story:"وجدت آية كتابًا ضخمًا فوق طاولة. كان غلافه يتحرك كأنه يتنفس. عندما فتحته، ظهرت كتابة باسم رحمونة، ثم بدت كلمات جديدة وكأنها تُكتب وحدها.\n\n«أنا هنا... لكنني لا أستطيع الخروج قبل أن تجدي الصفحة المفقودة».",
+ question:"كيف تبحث آية عن الصفحة؟",
+ choices:["تفتش بين صفحات الكتاب","تبحث عن رمز على الغلاف","تسأل الكتاب عن الصفحة"],
+ answer:0, success:"وجدت آية أثرًا لصفحة ممزقة، وعلى حافتها رمز صغير."
+},
+{
+ title:"التحقيق في القبو",
+ story:"نزلت آية إلى قبو القصر، حيث اجتمع أشخاص يعرفون بعضهم، لكن أحدهم لا يتذكر هويته الحقيقية.\n\nعلى الطاولة لوحة أدلة، وصور ورسائل متفرقة. بدا أن القضية تتعلق بهوية شخص مجهول، لكن المفاجأة أن دليلًا كاملًا كان مزيفًا.",
+ question:"ما التصرف الأفضل للمحققة آية؟",
+ choices:["تصدق أول دليل","تربط الأدلة وتبحث عن التناقض","تتجاهل اللوحة"],
+ answer:1, success:"اكتشفت آية أن الدليل المزيف صُمم ليضلل الجميع."
+},
+{
+ title:"مرآة القصر",
+ story:"في قصر قديم، رافقت أمونة آية إلى قاعة واسعة. في وسطها مرآة لا تعكس الحاضر، بل تعرض احتمالات من المستقبل.\n\nرأت آية انعكاسًا يتحرك متأخرًا عنها، ثم رفع الانعكاس يده وأشار إلى زاوية الغرفة.",
+ question:"كيف تحل آية لغز المرآة؟",
+ choices:["تقلد حركة الانعكاس","تغطي المرآة","تغادر القاعة"],
+ answer:0, success:"عندما قلّدت آية الحركة، ظهر خلف المرآة ممر سري."
+},
+{
+ title:"القصر المنسي",
+ story:"وصلت آية وأمونة إلى غرفة مليئة بالصور القديمة. في إحدى الصور ظهر شخص يشبه آية كثيرًا، رغم أن الصورة تعود إلى زمن بعيد.\n\nخلف الصورة تاريخ، وتحته عبارة: «البداية لم تكن البداية».",
+ question:"ما الذي يجب فحصه أولًا؟",
+ choices:["إطار الصورة","التاريخ المكتوب خلفها","نافذة الغرفة"],
+ answer:1, success:"التاريخ قاد آية إلى سجل قديم يحمل اسم القصر."
+},
+{
+ title:"الغرفة السابعة",
+ story:"كان السجل يذكر سبع غرف، لكن القصر يحتوي على ست فقط. عند لمس الصفحة، ظهر رسم لغرفة سابعة مخفية خلف جدار المكتبة.\n\nعلى بابها سبعة رموز، ورمز واحد منها يضيء.",
+ question:"أي دليل تعتمد عليه آية؟",
+ choices:["الرمز المضيء","أكبر رمز","الرمز الأقرب إلى الباب"],
+ answer:0, success:"انفتح الباب، ووجدت آية صندوقًا صغيرًا."
+},
+{
+ title:"رسالة من الماضي",
+ story:"داخل الصندوق رسالة لم تُرسل أبدًا. كُتب فيها أن شخصًا ما حاول حماية سر العائلة، وأن الحقيقة لا يمكن فهمها من رسالة واحدة.\n\nفي أسفل الورقة توقيع مألوف، لكنه غير مكتمل.",
+ question:"ما الخطوة التالية؟",
+ choices:["تمزيق الرسالة","مقارنة التوقيع بالسجل","ترك الصندوق"],
+ answer:1, success:"تطابق التوقيع مع اسم ظهر في سجل القصر."
+},
+{
+ title:"المفتاح الأخير",
+ story:"أمام آية باب أخير، وفي يدها المفتاح الذي وجدته في البداية. لكن الباب لا يفتح بالمفتاح وحده.\n\nظهرت على الخشب الكلمات التالية: «ما الذي يجمع كل الخيوط؟»",
+ question:"ما الذي تختاره آية؟",
+ choices:["الاسم","الذكرى","كل الأدلة معًا"],
+ answer:2, success:"اجتمعت الأدلة، وظهر شكل المفتاح الكامل."
+},
+{
+ title:"الحقيقة الأخيرة",
+ story:"انفتح الباب، ووجدت آية غرفة صغيرة فيها الكتاب والمرآة والرسالة الأولى. لم يكن أي منها منفصلًا عن الآخر.\n\nظهرت جملة أخيرة على الصفحة:\n\n«لقد كنتِ تبحثين عن سر القصر، لكن السر الحقيقي كان في قدرتك على جمع الحقيقة من أجزاء متفرقة».\n\nثم ظهرت كلمة واحدة: آية.",
+ question:"ماذا تفعل آية بالكتاب؟",
+ choices:["تغلقه وتحتفظ به","تتركه مفتوحًا لتبدأ حكاية أخرى","تعيد الكتاب إلى مكانه"],
+ answer:1, success:"اختارت آية أن تترك الحكاية مفتوحة... فهناك أسرار أخرى تنتظر."
+}
+];
+
+let current = Number(localStorage.getItem("ayaProgress") || 0);
+if(!Number.isFinite(current) || current < 0 || current > chapters.length) current=0;
+
+function render(){
+ if(current>=chapters.length){
+  document.getElementById("game").classList.add("hidden");
+  document.getElementById("ending").classList.remove("hidden");
+  document.getElementById("chapterLabel").textContent="اكتملت الرحلة";
+  document.getElementById("count").textContent="10 / 10";
+  document.getElementById("bar").style.width="100%";
+  return;
+ }
+ const c=chapters[current];
+ document.getElementById("game").classList.remove("hidden");
+ document.getElementById("ending").classList.add("hidden");
+ document.getElementById("chapterLabel").textContent="الفصل "+(current+1);
+ document.getElementById("chapterNumber").textContent="المرحلة "+(current+1);
+ document.getElementById("count").textContent=current+" / 10";
+ document.getElementById("bar").style.width=(current/10*100)+"%";
+ document.getElementById("title").textContent=c.title;
+ document.getElementById("story").textContent=c.story+"\n\n"+c.question;
+ document.getElementById("feedback").textContent="";
+ const box=document.getElementById("choices");
+ box.innerHTML="";
+ c.choices.forEach((choice,index)=>{
+  const b=document.createElement("button");
+  b.textContent=choice;
+  b.onclick=()=>choose(index);
+  box.appendChild(b);
+ });
+}
+function choose(index){
+ const c=chapters[current];
+ const box=document.getElementById("choices");
+ if(index===c.answer){
+  document.getElementById("feedback").textContent="✓ "+c.success;
+  box.innerHTML="";
+  const next=document.createElement("button");
+  next.textContent=current===9?"اكتشاف النهاية ✨":"الانتقال إلى الفصل التالي ←";
+  next.onclick=()=>{
+   current++;
+   localStorage.setItem("ayaProgress",current);
+   render();
+  };
+  box.appendChild(next);
+ }else{
+  document.getElementById("feedback").textContent="ليس هذا هو الخيط الصحيح... حاولي التفكير في الأدلة مرة أخرى.";
+ }
+}
+function restart(){
+ current=0;
+ localStorage.setItem("ayaProgress",0);
+ render();
+}
+function resetProgress(){
+ if(confirm("هل تريد إعادة اللعبة من البداية؟")){
+  restart();
+ }
+}
+render();
+</script>
+</body>
+</html>
